@@ -27,11 +27,11 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, sim_gri
     K_names  = [{'K (Neutral)', 'K+'}, arrayfun(@(q) sprintf('K^%d+', q), 2:19, 'UniformOutput', false)];
     Ar_names = [{'Ar (Neutral)', 'Ar+'}, arrayfun(@(q) sprintf('Ar^%d+', q), 2:18, 'UniformOutput', false)];
 
-    final_K  = conc_K_hist(end, :);
+    final_K = conc_K_hist(end, :);
     final_Ar = conc_Ar_hist(end, :);
-    tot_K    = sum(final_K);
-    tot_Ar   = sum(final_Ar);
-    tot_all  = tot_K + tot_Ar;
+    tot_K = sum(final_K);
+    tot_Ar = sum(final_Ar);
+    tot_all = tot_K + tot_Ar;
 
     fprintf('\n===========================================================================\n');
     fprintf('  FINAL SPECIES POPULATION BREAKDOWN (t = %.2f ns)\n', cfg.t_total * 1e9);
@@ -57,7 +57,7 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, sim_gri
     for q = 1:19
         if final_Ar(q) > 0
             pct_elem = 100 * final_Ar(q) / max(tot_Ar, 1);
-            pct_tot  = 100 * final_Ar(q) / max(tot_all, 1);
+            pct_tot = 100 * final_Ar(q) / max(tot_all, 1);
             fprintf('  %-15s | %14.4e | %11.4f%% | %11.4f%%\n', ...
                 Ar_names{q}, final_Ar(q), pct_elem, pct_tot);
         end

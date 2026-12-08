@@ -25,52 +25,52 @@ phys.m_K = 39.0983 * phys.amu;  % Mass of a Potassium atom in kilograms
 phys.m_Ar = 39.9480 * phys.amu; % Mass of a Argon atom in kilograms 
 phys.k_B = 1.380649e-23;        % Boltzmann constant
 phys.eps_0 = 8.85418781e-12;    % Vacuum electric permittivity
-phys.mu_0  = 4 * pi * 1e-7;     % vacuum magnetic permeability 
+phys.mu_0 = 4 * pi * 1e-7;      % vacuum magnetic permeability 
 
 % Mixture & Gas Parameters
-cfg.x_K          = 0.50;             % Potassium fraction (0 <= x_K <= 1)
-cfg.x_Ar         = 1.0 - cfg.x_K;    % Argon fraction
-cfg.T_gas        = 438.0;            % Gas temperature [K] (~165 C)
-cfg.density = 2.5e19;           % Total neutral gas background density [m^-3]
-cfg.n_K_init     = cfg.x_K  * cfg.density;
-cfg.n_Ar_init    = cfg.x_Ar * cfg.density;
+cfg.x_K = 0.50;             % Potassium fraction (0 <= x_K <= 1)
+cfg.x_Ar = 1.0 - cfg.x_K;    % Argon fraction
+cfg.T_gas = 438.0;            % Gas temperature [K] (~165 C)
+cfg.density = 2.5e19;          % Total neutral gas background density [m^-3]
+cfg.n_K_init = cfg.x_K  * cfg.density;
+cfg.n_Ar_init = cfg.x_Ar * cfg.density;
 
 % Sizable 2D Chamber Mesh (80 mm x 40 mm, h = 0.5 mm -> 13,041 nodes)
 cfg.Lx = 0.08;
 cfg.Ly = 0.04;
 cfg.Nx = 161;
 cfg.Ny = 81;
-cfg.h  = cfg.Lx / (cfg.Nx - 1);      % Uniform square cell h = 0.5 mm
-cfg.x  = linspace(0, cfg.Lx, cfg.Nx);
-cfg.y  = linspace(0, cfg.Ly, cfg.Ny);
+cfg.h = cfg.Lx / (cfg.Nx - 1);      % Uniform square cell h = 0.5 mm
+cfg.x = linspace(0, cfg.Lx, cfg.Nx);
+cfg.y = linspace(0, cfg.Ly, cfg.Ny);
 [grid.X, grid.Y] = meshgrid(cfg.x, cfg.y);
 
 % Electrode Bias & External Magnet
-cfg.V_neg    = -30.0;                % Cathode (-) bias [V]
-cfg.V_pos    = 15.0;                  % Grounded collector (+) [V]
-cfg.M_dipole = 0.4;                  % External magnet dipole moment [A*m^2]
-cfg.x_mag    = cfg.Lx / 2;           % Centered at x = 40 mm
-cfg.y_mag    = -0.010;               % 10 mm standoff below bottom wall
+cfg.V_neg = -30.0;                % Cathode (-) bias [V]
+cfg.V_pos = 15.0;                 % Grounded collector (+) [V]
+cfg.M_dipole = 0.4;               % External magnet dipole moment [A*m^2]
+cfg.x_mag = cfg.Lx / 2;           % Centered at x = 40 mm
+cfg.y_mag = -0.010;               % 10 mm standoff below bottom wall
 
 % Quanta-Ray Pro-350 (266 nm, 10 ns, 10 mm beam) & Realistic Plasma Weighting
-cfg.tau_laser      = 10.0e-9;        % 10 ns pulse duration
-cfg.d_beam         = 0.010;          % 10 mm beam diameter
-cfg.y_beam_center  = 0.020;          % Midline (y = 20 mm)
-cfg.n_plasma_ref   = 8.0e15;         % Physical photoionized plasma density [m^-3]
-cfg.N_macro_tot    = 30000;          % Heavy-particle macroparticles
-cfg.N_macro_K      = round(cfg.x_K * cfg.N_macro_tot);
-cfg.N_macro_Ar     = cfg.N_macro_tot - cfg.N_macro_K;
+cfg.tau_laser = 10.0e-9;     % 10 ns pulse duration
+cfg.d_beam = 0.010;          % 10 mm beam diameter
+cfg.y_beam_center = 0.020;   % Midline (y = 20 mm)
+cfg.n_plasma_ref = 8.0e15;   % Physical photoionized plasma density [m^-3]
+cfg.N_macro_tot = 30000;     % Heavy-particle macroparticles
+cfg.N_macro_K = round(cfg.x_K * cfg.N_macro_tot);
+cfg.N_macro_Ar = cfg.N_macro_tot - cfg.N_macro_K;
 
 % Each plasma macroparticle represents physical plasma density (not neutral gas!)
-cfg.N_laser_pairs  = 5000;           % Total e- / K+ macroparticle pairs spawned over 10 ns
-beam_vol           = 0.040 * cfg.d_beam * 1.0; % 40 mm x 10 mm x 1 m
-cfg.plasma_weight  = (cfg.n_plasma_ref * beam_vol) / cfg.N_laser_pairs;
-cfg.n_e_beam       = cfg.n_plasma_ref;
+cfg.N_laser_pairs = 5000;            % Total e- / K+ macroparticle pairs spawned over 10 ns
+beam_vol = 0.040 * cfg.d_beam * 1.0; % 40 mm x 10 mm x 1 m
+cfg.plasma_weight = (cfg.n_plasma_ref * beam_vol) / cfg.N_laser_pairs;
+cfg.n_e_beam = cfg.n_plasma_ref;
 
 % Timing Controls
-cfg.dt       = 2.0e-12;              % 2 ps time step
-cfg.t_total  = 15.0e-9;              % 15 ns total (10 ns laser pulse + 5 ns post-pulse drift)
-cfg.n_steps  = round(cfg.t_total / cfg.dt);
+cfg.dt = 2.0e-12;                   % Time between steps [ps]
+cfg.t_total = 15.0e-9;              % Total sim time [ns]
+cfg.n_steps = round(cfg.t_total / cfg.dt);
 cfg.laser_steps = round(cfg.tau_laser / cfg.dt);
 cfg.pairs_per_step = cfg.N_laser_pairs / cfg.laser_steps; % Average pairs spawned per step
 
@@ -83,10 +83,10 @@ BC(1, :) = 2; BC(cfg.Ny, :) = 2;
 BC(:, 1) = 2; BC(:, cfg.Nx) = 2;
 
 % Internal Electrodes (Dirichlet: BC = 1)
-grid.j_neg   = round(0.005 / cfg.h) + 1;   % y = 5 mm
-grid.j_pos   = round(0.035 / cfg.h) + 1;   % y = 35 mm
+grid.j_neg = round(0.005 / cfg.h) + 1;   % y = 5 mm
+grid.j_pos = round(0.035 / cfg.h) + 1;   % y = 35 mm
 grid.i_start = round(0.020 / cfg.h) + 1;   % x = 20 mm
-grid.i_end   = round(0.060 / cfg.h) + 1;   % x = 60 mm
+grid.i_end = round(0.060 / cfg.h) + 1;   % x = 60 mm
 
 for i = grid.i_start:grid.i_end
     BC(grid.j_neg, i) = 1;
@@ -96,10 +96,11 @@ for i = grid.i_start:grid.i_end
     grid.b_base(sub2ind([cfg.Ny, cfg.Nx], grid.j_pos, i)) = cfg.V_pos;
 end
 
+% Use Poisson Solver File
 grid.BC = BC;
 grid.interior_idx = find(BC == 0);
 fprintf('Assembling and factorizing %d x %d Poisson matrix...\n', cfg.Ny*cfg.Nx, cfg.Ny*cfg.Nx);
-A = build_poisson_A_BC(BC);
+A = build_poisson_A_BC(BC); 
 grid.dA = decomposition(A);
 
 % Static Magnetic Field B(x,y)
@@ -113,12 +114,12 @@ grid.By = (phys.mu_0 / (4*pi)) .* (cfg.M_dipole .* (2.*ry.^2 - rx.^2)) ./ r5;
 %% 3. Load Cross Sections & Initialize Neutral Gas Macroparticles
 atomic = load_atomic_data(200.0);
 
-state.K_pos    = [cfg.Lx * rand(cfg.N_macro_K, 1), cfg.Ly * rand(cfg.N_macro_K, 1)];
-state.K_vel    = sqrt(phys.k_B * cfg.T_gas / phys.m_K) * randn(cfg.N_macro_K, 3);
+state.K_pos = [cfg.Lx * rand(cfg.N_macro_K, 1), cfg.Ly * rand(cfg.N_macro_K, 1)];
+state.K_vel = sqrt(phys.k_B * cfg.T_gas / phys.m_K) * randn(cfg.N_macro_K, 3);
 state.K_charge = zeros(cfg.N_macro_K, 1);
 
-state.Ar_pos    = [cfg.Lx * rand(cfg.N_macro_Ar, 1), cfg.Ly * rand(cfg.N_macro_Ar, 1)];
-state.Ar_vel    = sqrt(phys.k_B * cfg.T_gas / phys.m_Ar) * randn(cfg.N_macro_Ar, 3);
+state.Ar_pos = [cfg.Lx * rand(cfg.N_macro_Ar, 1), cfg.Ly * rand(cfg.N_macro_Ar, 1)];
+state.Ar_vel = sqrt(phys.k_B * cfg.T_gas / phys.m_Ar) * randn(cfg.N_macro_Ar, 3);
 state.Ar_charge = zeros(cfg.N_macro_Ar, 1);
 
 % Electrons start empty and are continuously photoionized over the 10 ns laser pulse
@@ -134,7 +135,7 @@ stats = struct('eK_elastic', 0, 'eK_exc_4p', 0, 'eK_exc_high', 0, 'eK_ionization
 
 conc_K_hist  = zeros(cfg.n_steps, 20);
 conc_Ar_hist = zeros(cfg.n_steps, 19);
-elec_hist    = zeros(cfg.n_steps, 1);
+elec_hist = zeros(cfg.n_steps, 1);
 
 %% 4. Main Self-Consistent 2.5D PIC-MCC Loop
 fprintf('Running %d PIC-MCC steps (%.1f ns) with 10 ns continuous 266 nm laser...\n', ...
@@ -181,12 +182,12 @@ for step = 1:cfg.n_steps
     elec_hist(step) = size(state.e_pos, 1);
     if cfg.N_macro_K > 0
         k_counts = accumarray(state.K_charge + 1, 1, [20, 1])';
-        conc_K_hist(step, 1)    = cfg.n_K_init * (k_counts(1) / cfg.N_macro_K);
+        conc_K_hist(step, 1) = cfg.n_K_init * (k_counts(1) / cfg.N_macro_K);
         conc_K_hist(step, 2:20) = k_counts(2:20) * (cfg.plasma_weight / (cfg.Lx * cfg.Ly));
     end
     if cfg.N_macro_Ar > 0
         ar_counts = accumarray(state.Ar_charge + 1, 1, [19, 1])';
-        conc_Ar_hist(step, 1)    = cfg.n_Ar_init * (ar_counts(1) / cfg.N_macro_Ar);
+        conc_Ar_hist(step, 1) = cfg.n_Ar_init * (ar_counts(1) / cfg.N_macro_Ar);
         conc_Ar_hist(step, 2:19) = ar_counts(2:19) * (cfg.plasma_weight / (cfg.Lx * cfg.Ly));
     end
     

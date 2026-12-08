@@ -5,8 +5,8 @@ function [state, stats] = step_electron_mcc(state, stats, atomic, cfg, phys)
     if N_elec == 0, return; end
 
     v_e_mag = vecnorm(state.e_vel, 2, 2);
-    E_elec  = (0.5 * phys.m_e * v_e_mag.^2) / phys.q_e;
-    e_idx   = min(max(round(E_elec / atomic.dE_lut) + 1, 1), atomic.N_lut);
+    E_elec = (0.5 * phys.m_e * v_e_mag.^2) / phys.q_e;
+    e_idx = min(max(round(E_elec / atomic.dE_lut) + 1, 1), atomic.N_lut);
     
     if cfg.N_macro_K > 0
         idx_K = randi(cfg.N_macro_K, N_elec, 1);
@@ -103,5 +103,5 @@ function v = rand_iso_3d(speeds)
     ct = 1.0 - 2.0 * rand(numel(speeds), 1);
     st = sqrt(max(0.0, 1.0 - ct.^2));
     ph = 2.0 * pi * rand(numel(speeds), 1);
-    v  = speeds(:) .* [st .* cos(ph), st .* sin(ph), ct];
+    v = speeds(:) .* [st .* cos(ph), st .* sin(ph), ct];
 end

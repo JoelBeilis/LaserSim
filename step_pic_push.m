@@ -32,7 +32,7 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
     b = grid.b_base;
     b(grid.interior_idx) = (h^2 / phys.eps_0) * rho(grid.interior_idx);
     
-    phi_vec  = grid.dA \ b;
+    phi_vec = grid.dA \ b;
     grid.phi = reshape(phi_vec, [Ny, Nx]);
     
     %% 3. Compute Electric Field E = -grad(phi)
@@ -79,8 +79,8 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
         yp_new = yp + vy_new * dt;
         
         % Electrode & Wall Boundary Absorption
-        hit_pos  = (yp_new >= y_pos_el) & (xp_new >= x_el_min) & (xp_new <= x_el_max);
-        hit_neg  = (yp_new <= y_neg_el) & (xp_new >= x_el_min) & (xp_new <= x_el_max);
+        hit_pos = (yp_new >= y_pos_el) & (xp_new >= x_el_min) & (xp_new <= x_el_max);
+        hit_neg = (yp_new <= y_neg_el) & (xp_new >= x_el_min) & (xp_new <= x_el_max);
         hit_wall = (xp_new <= 0) | (xp_new >= cfg.Lx) | (yp_new <= 0) | (yp_new >= cfg.Ly);
         
         stats.collected_pos = stats.collected_pos + sum(hit_pos);
@@ -167,8 +167,8 @@ function [Fx_p, Fy_p] = gather_cic_vec(xp, yp, Fx, Fy, Nx, Ny, h)
 end
 
 function [pos, vel] = reflect_walls(pos, vel, Lx, Ly)
-    low_x  = pos(:,1) < 0;  pos(low_x, 1)  = -pos(low_x, 1);        vel(low_x, 1)  = -vel(low_x, 1);
+    low_x = pos(:,1) < 0;  pos(low_x, 1)  = -pos(low_x, 1);        vel(low_x, 1)  = -vel(low_x, 1);
     high_x = pos(:,1) > Lx; pos(high_x, 1) = 2*Lx - pos(high_x, 1); vel(high_x, 1) = -vel(high_x, 1);
-    low_y  = pos(:,2) < 0;  pos(low_y, 2)  = -pos(low_y, 2);        vel(low_y, 2)  = -vel(low_y, 2);
+    low_y = pos(:,2) < 0;  pos(low_y, 2)  = -pos(low_y, 2);        vel(low_y, 2)  = -vel(low_y, 2);
     high_y = pos(:,2) > Ly; pos(high_y, 2) = 2*Ly - pos(high_y, 2); vel(high_y, 2) = -vel(high_y, 2);
 end
