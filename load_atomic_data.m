@@ -1,7 +1,8 @@
 %% LOAD_ATOMIC_DATA Loads K & Ar parameters 
 function atomic = load_atomic_data(V_accel)
 
-    % --- Potassium Parameters (K I - K XIX) ---
+    % --- Potassium Parameters (K I - XIX) ---
+    % pages 1297–1298
     lennon_K = struct();
     lennon_K(1).name = 'K I'; lennon_K(1).I = 4.3;
     lennon_K(1).params1 = [4.3, 0.373, 2.712, -0.349, -5.253, 2.871, 0.0];
@@ -34,7 +35,8 @@ function atomic = load_atomic_data(V_accel)
         lennon_K(q_idx).params1 = [table1_K{idx, 2:8}]; lennon_K(q_idx).E_split = inf; lennon_K(q_idx).params2 = [];
     end
 
-    % --- Argon Parameters (Ar I - Ar XVIII) ---
+    % --- Argon Parameters (Ar I - XVIII) ---
+    % pages 1296–1297
     lennon_Ar = struct();
     lennon_Ar(1).name = 'Ar I'; lennon_Ar(1).I = 15.8;
     lennon_Ar(1).params1 = [15.8, 2.532, -2.672, 2.543, -0.769, 0.008, 0.006];
@@ -118,6 +120,8 @@ function atomic = load_atomic_data(V_accel)
     atomic.eval_sigma = @eval_lennon_sigma;
 end
 
+%% Calculates the electron-impact ionization cross section
+% Analytical Cross-Section Equation: Introduced in Section 2 pages 1286–1287
 function sigma_m2 = eval_lennon_sigma(E, sp)
     sigma_m2 = zeros(size(E));
     for k = 1:numel(E)

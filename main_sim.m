@@ -8,18 +8,18 @@ clear; clc; close all;
 rng('shuffle');
 tic;
 
-%% 1. User Simulation Parameters
-cfg.x_K = 0.20;             % Potassium fraction (0 <= x_K <= 1)
-cfg.x_Ar = 1.0 - cfg.x_K;    % Argon fraction
-cfg.T_gas = 438.0;            % Gas temperature [K] (~165 C)
-cfg.n_total_init = 2.5e19;           % Total initial gas density (K + Ar) [m^-3]
-cfg.n_K_init = cfg.x_K * cfg.n_total_init;
-cfg.n_Ar_init = cfg.x_Ar * cfg.n_total_init;
+%% 1. Simulation Parameters
+cfg.x_K = 0.50;             % Percentage of Potassium 
+cfg.x_Ar = 1.0 - cfg.x_K;   % Percentage of Argon 
+cfg.T_gas = 438.0;          % Gas temperature [K] (~165 C)
+cfg.density = 2.5e19;       % Total initial gas density (K + Ar) [m^-3]
+cfg.n_K_init = cfg.x_K * cfg.density;
+cfg.n_Ar_init = cfg.x_Ar * cfg.density;
 
-cfg.N_macro_tot  = 10000;            % Total heavy-particle macroparticles
-cfg.N_macro_K    = round(cfg.x_K * cfg.N_macro_tot);
-cfg.N_macro_Ar   = cfg.N_macro_tot - cfg.N_macro_K;
-cfg.macro_weight = cfg.n_total_init / cfg.N_macro_tot;
+cfg.N_macro_tot = 10000;    % Total heavy-particle macroparticles
+cfg.N_macro_K = round(cfg.x_K * cfg.N_macro_tot); % Total K Particles
+cfg.N_macro_Ar = cfg.N_macro_tot - cfg.N_macro_K; % Total Ar Particles
+cfg.macro_weight = cfg.density / cfg.N_macro_tot; 
 
 cfg.V_accel = 120.0;      % Accelerating potential [V] (30.0 V for lab bias)
 cfg.n_e_beam = 5.0e17;    % Effective electron density [m^-3]
@@ -29,13 +29,13 @@ cfg.t_total = 30.0e-9;    % Total duration [ns]
 cfg.n_steps = round(cfg.t_total / cfg.dt);
 
 % Physical Constants
-phys.q_e = 1.60217663e-19;
-phys.m_e = 9.10938370e-31;
-phys.amu = 1.66053907e-27;
-phys.m_K = 39.0983 * phys.amu;
-phys.m_Ar = 39.9480 * phys.amu;
-phys.k_B = 1.380649e-23;
-phys.eps_0 = 8.85418781e-12;
+phys.q_e = 1.60217663e-19;      % Elementary Charge
+phys.m_e = 9.10938370e-31;      % Mass of electron
+phys.amu = 1.66053907e-27;      % Atomic mass unit
+phys.m_K = 39.0983 * phys.amu;  % Mass of a Potassium atom in kilograms 
+phys.m_Ar = 39.9480 * phys.amu; % Mass of a Argon atom in kilograms 
+phys.k_B = 1.380649e-23;        % Boltzmann constant
+phys.eps_0 = 8.85418781e-12;    % Vacuum electric permittivity
 
 %% 2. Load Cross Sections 
 atomic = load_atomic_data(cfg.V_accel);
@@ -44,7 +44,7 @@ atomic = load_atomic_data(cfg.V_accel);
 state.K_charge  = zeros(cfg.N_macro_K, 1);
 state.Ar_charge = zeros(cfg.N_macro_Ar, 1);
 
-state.K_vel  = sqrt(phys.k_B * cfg.T_gas / phys.m_K)  * randn(cfg.N_macro_K, 3);
+state.K_vel = sqrt(phys.k_B * cfg.T_gas / phys.m_K) * randn(cfg.N_macro_K, 3);
 state.Ar_vel = sqrt(phys.k_B * cfg.T_gas / phys.m_Ar) * randn(cfg.N_macro_Ar, 3);
 
 E_init_e = 0.32 + cfg.V_accel * rand(cfg.N_elec, 1);

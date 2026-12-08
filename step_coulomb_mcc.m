@@ -2,7 +2,7 @@
 function [state, stats] = step_coulomb_mcc(state, stats, cfg, phys)
 
 n_pairs = floor(cfg.N_elec / 2);
-perm    = randperm(cfg.N_elec);
+perm = randperm(cfg.N_elec);
 e1 = perm(1:n_pairs);
 e2 = perm(n_pairs+1 : 2*n_pairs);
 
@@ -28,7 +28,7 @@ if u_mag < 1e-3, v1_new = v1; v2_new = v2; return; end
 delta = sqrt(s_var) * randn();
 sin_th = 2 * delta / (1 + delta^2);
 cos_th = (1 - delta^2) / (1 + delta^2);
-phi    = 2 * pi * rand();
+phi = 2 * pi * rand();
 
 ux = u(1); uy = u(2); uz = u(3);
 u_perp = sqrt(ux^2 + uy^2);

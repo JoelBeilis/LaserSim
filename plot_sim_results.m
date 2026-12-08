@@ -35,7 +35,7 @@ for q = 0:19
     c_val = conc_K_hist(end, q+1);
     if c_val > 0 || q <= 2
         fprintf('  %-15s | Conc: %10.3e m^-3 | %6.2f %% %s\n', ...
-            K_names{q+1}, c_val, 100*c_val/cfg.n_total_init, tag_str{(c_val > 0) + 1});
+            K_names{q+1}, c_val, 100*c_val/cfg.density, tag_str{(c_val > 0) + 1});
     end
 end
 fprintf('---------------------------------------------------------------------------\n');
@@ -43,7 +43,7 @@ for q = 0:18
     c_val = conc_Ar_hist(end, q+1);
     if c_val > 0 || q <= 2
         fprintf('  %-15s | Conc: %10.3e m^-3 | %6.2f %% %s\n', ...
-            Ar_names{q+1}, c_val, 100*c_val/cfg.n_total_init, tag_str{(c_val > 0) + 1});
+            Ar_names{q+1}, c_val, 100*c_val/cfg.density, tag_str{(c_val > 0) + 1});
     end
 end
 fprintf('===========================================================================\n');
@@ -78,6 +78,6 @@ hold off; set(gca, 'YScale', 'log'); grid on;
 xlabel('Time (ns)'); ylabel('Species Concentration (m^{-3})');
 title(sprintf('Species Evolution (x_K = %.0f%%, Ar = %.0f%%, V = %.0f V)', ...
     100*cfg.x_K, 100*cfg.x_Ar, cfg.V_accel));
-ylim([cfg.macro_weight * 0.5, cfg.n_total_init * 1.5]);
+ylim([cfg.macro_weight * 0.5, cfg.density * 1.5]);
 legend('Location', 'eastoutside');
 end
