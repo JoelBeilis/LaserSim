@@ -1,5 +1,5 @@
-%% STEP_PIC_PUSH Vectorized CIC Scatter -> Poisson Solve -> Gather -> 3D Boris Push
 function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
+% STEP_PIC_PUSH Vectorized CIC Scatter -> Poisson Solve -> Gather -> 3D Boris Push
 
     Ny = cfg.Ny; Nx = cfg.Nx; h = cfg.h;
     cell_vol = h^2 * 1.0; % Unit 1m depth in z
@@ -7,29 +7,28 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
     %% 1. Vectorized Bilinear Cloud-in-Cell (CIC) Charge Deposition
     rho = zeros(Ny, Nx);
     
-    % Deposit Electrons (-q_e * macro_weight)
+    % Deposit Electrons (-q_e * plasma_weight)
     if ~isempty(state.e_pos)
-        rho = deposit_cic_vec(rho, state.e_pos, -phys.q_e * cfg.macro_weight, Nx, Ny, h, cell_vol);
+        rho = deposit_cic_vec(rho, state.e_pos, -phys.q_e * cfg.plasma_weight, Nx, Ny, h, cell_vol);
     end
     
-    % Deposit Potassium Ions (+q_K * q_e * macro_weight)
+    % Deposit Potassium Ions (+q_K * q_e * plasma_weight)
     k_ion_idx = find(state.K_charge > 0);
     if ~isempty(k_ion_idx)
-        q_k_vec = state.K_charge(k_ion_idx) * phys.q_e * cfg.macro_weight;
+        q_k_vec = state.K_charge(k_ion_idx) * phys.q_e * cfg.plasma_weight;
         rho = deposit_cic_vec(rho, state.K_pos(k_ion_idx, :), q_k_vec, Nx, Ny, h, cell_vol);
     end
     
-    % Deposit Argon Ions (+q_Ar * q_e * macro_weight)
+    % Deposit Argon Ions (+q_Ar * q_e * plasma_weight)
     ar_ion_idx = find(state.Ar_charge > 0);
     if ~isempty(ar_ion_idx)
-        q_ar_vec = state.Ar_charge(ar_ion_idx) * phys.q_e * cfg.macro_weight;
+        q_ar_vec = state.Ar_charge(ar_ion_idx) * phys.q_e * cfg.plasma_weight;
         rho = deposit_cic_vec(rho, state.Ar_pos(ar_ion_idx, :), q_ar_vec, Nx, Ny, h, cell_vol);
     end
     
     grid.rho = rho;
     
     %% 2. Solve Poisson's Equation Using Pre-Factorized build_poisson_A_BC Matrix
-    % Interior nodes (BC == 0) satisfy: 4*phi - sum(neighbors) = (h^2 / eps_0) * rho
     b = grid.b_base;
     b(grid.interior_idx) = (h^2 / phys.eps_0) * rho(grid.interior_idx);
     
@@ -38,6 +37,9 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
     
     %% 3. Compute Electric Field E = -grad(phi)
     [grid.Ex, grid.Ey] = gradient(-grid.phi, h, h);
+    
+    x_el_min = cfg.x(grid.i_start); x_el_max = cfg.x(grid.i_end);
+    y_neg_el = cfg.y(grid.j_neg);   y_pos_el = cfg.y(grid.j_pos);
     
     %% 4. Gather E & B and Advance Electrons via Vectorized 3D Boris Pusher
     if ~isempty(state.e_pos)
@@ -77,23 +79,20 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
         yp_new = yp + vy_new * dt;
         
         % Electrode & Wall Boundary Absorption
-        x_el_min = cfg.x(grid.i_start); x_el_max = cfg.x(grid.i_end);
-        y_neg_el = cfg.y(grid.j_neg);   y_pos_el = cfg.y(grid.j_pos);
-        
         hit_pos  = (yp_new >= y_pos_el) & (xp_new >= x_el_min) & (xp_new <= x_el_max);
         hit_neg  = (yp_new <= y_neg_el) & (xp_new >= x_el_min) & (xp_new <= x_el_max);
         hit_wall = (xp_new <= 0) | (xp_new >= cfg.Lx) | (yp_new <= 0) | (yp_new >= cfg.Ly);
         
         stats.collected_pos = stats.collected_pos + sum(hit_pos);
-        stats.lost_neg = stats.lost_neg + sum(hit_neg);
-        stats.lost_wall = stats.lost_wall + sum(hit_wall & ~hit_pos & ~hit_neg);
+        stats.lost_neg      = stats.lost_neg      + sum(hit_neg);
+        stats.lost_wall     = stats.lost_wall     + sum(hit_wall & ~hit_pos & ~hit_neg);
         
         keep = ~(hit_pos | hit_neg | hit_wall);
         state.e_pos = [xp_new(keep), yp_new(keep)];
         state.e_vel = [vx_new(keep), vy_new(keep), vz_new(keep)];
     end
     
-    %% 5. Advance Heavy Particles (Thermal Drift + E-field Acceleration on Ions)
+    %% 5. Advance Heavy Particles + Neutralize Ions Striking Electrodes
     if cfg.N_macro_K > 0
         if ~isempty(k_ion_idx)
             [Ex_k, Ey_k] = gather_cic_vec(state.K_pos(k_ion_idx,1), state.K_pos(k_ion_idx,2), grid.Ex, grid.Ey, Nx, Ny, h);
@@ -102,7 +101,14 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
             state.K_vel(k_ion_idx, 2) = state.K_vel(k_ion_idx, 2) + qm_k .* Ey_k * cfg.dt;
         end
         state.K_pos = state.K_pos + state.K_vel(:, 1:2) * cfg.dt;
-        % Specular reflection at chamber walls to conserve total heavy inventory
+        
+        % Surface neutralization at Cathode (-)
+        neut_hit = (state.K_charge > 0) & (state.K_pos(:,2) <= y_neg_el) & ...
+                   (state.K_pos(:,1) >= x_el_min) & (state.K_pos(:,1) <= x_el_max);
+        if any(neut_hit)
+            state.K_charge(neut_hit) = 0;
+            stats.ions_neutralized = stats.ions_neutralized + sum(neut_hit);
+        end
         [state.K_pos, state.K_vel] = reflect_walls(state.K_pos, state.K_vel, cfg.Lx, cfg.Ly);
     end
     
@@ -114,6 +120,13 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
             state.Ar_vel(ar_ion_idx, 2) = state.Ar_vel(ar_ion_idx, 2) + qm_a .* Ey_a * cfg.dt;
         end
         state.Ar_pos = state.Ar_pos + state.Ar_vel(:, 1:2) * cfg.dt;
+        
+        neut_hit_ar = (state.Ar_charge > 0) & (state.Ar_pos(:,2) <= y_neg_el) & ...
+                      (state.Ar_pos(:,1) >= x_el_min) & (state.Ar_pos(:,1) <= x_el_max);
+        if any(neut_hit_ar)
+            state.Ar_charge(neut_hit_ar) = 0;
+            stats.ions_neutralized = stats.ions_neutralized + sum(neut_hit_ar);
+        end
         [state.Ar_pos, state.Ar_vel] = reflect_walls(state.Ar_pos, state.Ar_vel, cfg.Lx, cfg.Ly);
     end
 end
