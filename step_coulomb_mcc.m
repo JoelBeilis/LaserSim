@@ -1,8 +1,11 @@
 %% STEP_COULOMB_MCC binary Coulomb scattering for e- + e- 
 function [state, stats] = step_coulomb_mcc(state, stats, cfg, phys)
 
-n_pairs = floor(cfg.N_elec / 2);
-perm = randperm(cfg.N_elec);
+N_elec = size(state.e_vel, 1);
+if N_elec < 2, return; end
+
+n_pairs = floor(N_elec / 2);
+perm = randperm(N_elec);
 e1 = perm(1:n_pairs);
 e2 = perm(n_pairs+1 : 2*n_pairs);
 
