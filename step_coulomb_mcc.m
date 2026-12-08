@@ -1,5 +1,5 @@
+%% STEP_COULOMB_MCC binary Coulomb scattering for e- + e- 
 function [state, stats] = step_coulomb_mcc(state, stats, cfg, phys)
-% STEP_COULOMB_MCC Takizuka-Abe binary Coulomb scattering for e- + e- thermalization
 
 n_pairs = floor(cfg.N_elec / 2);
 perm    = randperm(cfg.N_elec);

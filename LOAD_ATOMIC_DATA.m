@@ -1,5 +1,5 @@
+%% LOAD_ATOMIC_DATA Loads K & Ar parameters 
 function atomic = load_atomic_data(V_accel)
-% LOAD_ATOMIC_DATA Loads Lennon et al. (1988) K & Ar parameters and builds O(1) LUTs
 
     % --- Potassium Parameters (K I - K XIX) ---
     lennon_K = struct();
@@ -67,55 +67,54 @@ function atomic = load_atomic_data(V_accel)
         lennon_Ar(q_idx).params1 = [table1_Ar_high{idx, 2:8}]; lennon_Ar(q_idx).E_split = inf; lennon_Ar(q_idx).params2 = [];
     end
 
-    % --- Pre-tabulate O(1) Lookup Tables ---
     E_max_lut = max(V_accel + 5.0, 20000.0);
-    N_lut     = 20001;
+    N_lut = 20001;
     atomic.N_lut  = N_lut;
     atomic.dE_lut = E_max_lut / (N_lut - 1);
-    E_lut         = linspace(0, E_max_lut, N_lut)';
+    E_lut = linspace(0, E_max_lut, N_lut)';
 
     atomic.sig_ion_K_lut = zeros(N_lut, 20);
-    atomic.I_K_vec       = zeros(20, 1);
+    atomic.I_K_vec = zeros(20, 1);
     for q = 1:19
         atomic.sig_ion_K_lut(:, q) = eval_lennon_sigma(E_lut, lennon_K(q));
         atomic.I_K_vec(q) = lennon_K(q).I;
     end
 
     atomic.sig_ion_Ar_lut = zeros(N_lut, 19);
-    atomic.I_Ar_vec       = zeros(19, 1);
+    atomic.I_Ar_vec = zeros(19, 1);
     for q = 1:18
         atomic.sig_ion_Ar_lut(:, q) = eval_lennon_sigma(E_lut, lennon_Ar(q));
         atomic.I_Ar_vec(q) = lennon_Ar(q).I;
     end
 
     % Low-energy elastic & excitation tables
-    E_K_tab    = [0.0, 0.5, 1.0, 1.61, 2.0,  2.61, 3.0,  4.3,  7.0,   20.0,  50.0,  100.0, 1000.0, E_max_lut];
-    sig_K_el   = [400, 280, 235, 210,  195,  175,  165,  140,  47.70, 17.60, 12.00, 4.41,  0.45,   0.05] * 1e-20;
-    sig_K_4p   = [0,   0,   0,   0,    15.0, 32.0, 40.0, 48.0, 50.30, 45.90, 26.00, 17.40, 1.90,   0.18] * 1e-20;
+    E_K_tab = [0.0, 0.5, 1.0, 1.61, 2.0,  2.61, 3.0,  4.3,  7.0,   20.0,  50.0,  100.0, 1000.0, E_max_lut];
+    sig_K_el = [400, 280, 235, 210,  195,  175,  165,  140,  47.70, 17.60, 12.00, 4.41,  0.45,   0.05] * 1e-20;
+    sig_K_4p = [0,   0,   0,   0,    15.0, 32.0, 40.0, 48.0, 50.30, 45.90, 26.00, 17.40, 1.90,   0.18] * 1e-20;
     sig_K_high = [0,   0,   0,   0,    0,    0,    3.0,  11.0, 19.96, 8.96,  4.50,  1.70,  0.20,   0.02] * 1e-20;
 
-    E_Ar_tab   = [0.0,  0.3,  1.0,  5.0,  11.55, 15.8, 30.0, 50.0, 100.0, 1000.0, E_max_lut];
-    sig_Ar_el  = [8.0,  0.15, 1.5,  8.5,  14.0,  12.5, 8.2,  5.8,  3.5,   0.40,   0.04] * 1e-20;
+    E_Ar_tab = [0.0,  0.3,  1.0,  5.0,  11.55, 15.8, 30.0, 50.0, 100.0, 1000.0, E_max_lut];
+    sig_Ar_el = [8.0,  0.15, 1.5,  8.5,  14.0,  12.5, 8.2,  5.8,  3.5,   0.40,   0.04] * 1e-20;
     sig_Ar_exc = [0.0,  0.0,  0.0,  0.0,  0.0,   0.35, 1.4,  1.2,  0.8,   0.10,   0.01] * 1e-20;
 
-    atomic.sig_el_K_lut  = interp1(E_K_tab,  sig_K_el,   E_lut, 'linear');
-    atomic.sig_4p_K_lut  = interp1(E_K_tab,  sig_K_4p,   E_lut, 'linear');
-    atomic.sig_hi_K_lut  = interp1(E_K_tab,  sig_K_high, E_lut, 'linear');
+    atomic.sig_el_K_lut = interp1(E_K_tab,  sig_K_el,   E_lut, 'linear');
+    atomic.sig_4p_K_lut = interp1(E_K_tab,  sig_K_4p,   E_lut, 'linear');
+    atomic.sig_hi_K_lut = interp1(E_K_tab,  sig_K_high, E_lut, 'linear');
     atomic.sig_el_Ar_lut = interp1(E_Ar_tab, sig_Ar_el,  E_lut, 'linear');
     atomic.sig_ex_Ar_lut = interp1(E_Ar_tab, sig_Ar_exc, E_lut, 'linear');
 
     % Heavy-particle cross sections [m^2]
     d_K = 5.50e-10; d_Ar = 3.66e-10;
-    atomic.sig_KK_el   = pi * d_K^2;
+    atomic.sig_KK_el = pi * d_K^2;
     atomic.sig_ArAr_el = pi * d_Ar^2;
-    atomic.sig_KAr_el  = pi * ((d_K + d_Ar)/2)^2;
-    atomic.sig_CX_KK   = 2.5e-18;
+    atomic.sig_KAr_el = pi * ((d_K + d_Ar)/2)^2;
+    atomic.sig_CX_KK = 2.5e-18;
     atomic.sig_CX_ArAr = 5.0e-19;
-    atomic.sig_CT_ArK  = 1.2e-18;
+    atomic.sig_CT_ArK = 1.2e-18;
 
     % Keep raw structs and function handle for plotting
-    atomic.lennon_K   = lennon_K;
-    atomic.lennon_Ar  = lennon_Ar;
+    atomic.lennon_K = lennon_K;
+    atomic.lennon_Ar = lennon_Ar;
     atomic.eval_sigma = @eval_lennon_sigma;
 end
 

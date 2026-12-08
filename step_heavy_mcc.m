@@ -1,5 +1,5 @@
+%% STEP_HEAVY_MCC Binary elastic and charge-exchange collisions for K and Ar heavy species
 function [state, stats] = step_heavy_mcc(state, stats, atomic, cfg, phys)
-% STEP_HEAVY_MCC Binary elastic and charge-exchange collisions for K and Ar heavy species
 
 % 1. K - K Elastic & Resonant Charge Exchange
 if cfg.N_macro_K >= 2
@@ -74,10 +74,10 @@ end
 end
 
 function [v1_new, v2_new] = binary_elastic_3d(v1, v2, m1, m2)
-v_cm  = (m1 * v1 + m2 * v2) / (m1 + m2);
-u_mag = norm(v1 - v2);
-ct = 1.0 - 2.0 * rand(); st = sqrt(max(0.0, 1.0 - ct^2)); ph = 2.0 * pi * rand();
-u_new = u_mag * [st * cos(ph), st * sin(ph), ct];
-v1_new = v_cm + (m2 / (m1 + m2)) * u_new;
-v2_new = v_cm - (m1 / (m1 + m2)) * u_new;
+    v_cm  = (m1 * v1 + m2 * v2) / (m1 + m2);
+    u_mag = norm(v1 - v2);
+    ct = 1.0 - 2.0 * rand(); st = sqrt(max(0.0, 1.0 - ct^2)); ph = 2.0 * pi * rand();
+    u_new = u_mag * [st * cos(ph), st * sin(ph), ct];
+    v1_new = v_cm + (m2 / (m1 + m2)) * u_new;
+    v2_new = v_cm - (m1 / (m1 + m2)) * u_new;
 end

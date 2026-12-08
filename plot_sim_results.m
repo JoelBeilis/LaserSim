@@ -1,5 +1,5 @@
+%% PLOT_SIM_RESULTS Prints collision/species tables 
 function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg)
-% PLOT_SIM_RESULTS Prints collision/species tables and generates summary plots
 
 fprintf('\n===========================================================================\n');
 fprintf('  COMPLETE COLLISION CHANNEL BREAKDOWN (ALL GAS & ELECTRON SPECIES)\n');
