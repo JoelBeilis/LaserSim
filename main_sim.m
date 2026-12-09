@@ -42,7 +42,7 @@ cfg.n_Ar_init = cfg.x_Ar * cfg.n_total_init;
 %    532  -> 1400 mJ/pulse (1.40 J), h*nu = 2.331 eV (2-photon MPI, E_e0 = 0.32 eV)
 %    355  ->  750 mJ/pulse (0.75 J), h*nu = 3.492 eV (2-photon MPI, E_e0 = 2.64 eV)
 % =========================================================================
-cfg.laser_lambda_nm = 532;    % <--- ALLOWED INPUTS: 1064, 532, 355
+cfg.laser_lambda_nm = 355;    % <--- ALLOWED INPUTS: 1064, 532, 355
 
 cfg.tau_laser = 10.0e-9;      % 10 ns pulse duration
 cfg.d_beam = 0.010;           % 10 mm beam diameter

@@ -1,6 +1,5 @@
 %% PLOT_SIM_RESULTS Prints PIC-MCC metrics, species population table, and 2D field + species plots
 function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, sim_grid, state)
-
     fprintf('\n===========================================================================\n');
     fprintf('  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY\n');
     fprintf('===========================================================================\n');
@@ -109,4 +108,19 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, sim_gri
     xlabel('Time (ns)'); ylabel('Species Concentration (m^{-3})');
     title(sprintf('Species Evolution (x_K = %.0f%%, Ar = %.0f%%)', 100*cfg.x_K, 100*cfg.x_Ar));
     legend('Location', 'eastoutside');
+
+    % Apply to all axes in the figure at the end of plot_sim_results.m:
+    all_axes = findall(gcf, 'Type', 'axes');
+    set(all_axes, 'XColor', 'k', 'YColor', 'k', 'ZColor', 'k', ...
+        'GridColor', [0.15 0.15 0.15], 'GridAlpha', 0.25, 'FontWeight', 'bold');
+
+    all_text = findall(gcf, 'Type', 'text');
+    set(all_text, 'Color', 'k');
+
+    cb = findall(gcf, 'Type', 'colorbar');
+    set(cb, 'Color', 'k');
+
+    lgd = findall(gcf, 'Type', 'legend');
+    set(lgd, 'TextColor', 'k', 'Color', 'w', 'EdgeColor', 'k');
+
 end
