@@ -18,17 +18,17 @@ if ~isempty(scriptDir)
 end
 
 %% 1. Physical Constants & User Simulation Parameters
-phys.q_e = 1.60217663e-19;    % Elementary charge [C]
-phys.m_e = 9.10938370e-31;    % Mass of an electron [kg]
-phys.amu = 1.66053907e-27;    % Atomic mass unit [kg]
-phys.m_K = 39.0983 * phys.amu;% Mass of a Potassium atom [kg]
-phys.m_Ar = 39.9480 * phys.amu;% Mass of an Argon atom [kg]
-phys.k_B = 1.380649e-23;      % Boltzmann constant [J/K]
+phys.q_e = 1.60217663e-19;      % Elementary charge [C]
+phys.m_e = 9.10938370e-31;      % Mass of an electron [kg]
+phys.amu = 1.66053907e-27;      % Atomic mass unit [kg]
+phys.m_K = 39.0983 * phys.amu;  % Mass of a Potassium atom [kg]
+phys.m_Ar = 39.9480 * phys.amu; % Mass of an Argon atom [kg]
+phys.k_B = 1.380649e-23;        % Boltzmann constant [J/K]
 phys.eps_0 = 8.85418781e-12;    % Vacuum electric permittivity [F/m]
-phys.mu_0 = 4 * pi * 1e-7;     % Vacuum magnetic permeability [H/m]
+phys.mu_0 = 4 * pi * 1e-7;      % Vacuum magnetic permeability [H/m]
 
 % Mixture & Gas Parameters
-cfg.x_K = 0.20;             % Potassium fraction (0 <= x_K <= 1)
+cfg.x_K = 0.50;             % Potassium fraction (0 <= x_K <= 1)
 cfg.x_Ar = 1.0 - cfg.x_K;   % Argon fraction
 cfg.T_gas = 438.0;          % Gas temperature [K] (~165 C)
 cfg.n_total_init = 2.5e19;  % Total neutral gas background density [m^-3]
