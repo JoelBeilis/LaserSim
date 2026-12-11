@@ -1,0 +1,18 @@
+===========================================================================
+  SIMULATION CONFIGURATION & SUMMARY
+===========================================================================
+  Laser: 532 nm | 1.40 J/pulse | 2-photon MPI | E_e0 = 0.32 eV | n_plasma = 7.10e+16 m^-3
+  Gas Temp: 673.15 K (400.0 C) | x_K: 0.50 | dt: 2.0e-12 s | t_total: 80.0 ns | Elapsed: 309.38 s
+---------------------------------------------------------------------------
+  Electrode (+) Collection  : 32 electrons
+  Electrode (-) Loss        : 1 electrons
+  Chamber Wall Loss         : 1772 electrons
+  Active Electrons In-Flight: 4372 electrons
+  Ions Neutralized at (-)   : 107 ions
+---------------------------------------------------------------------------
+  e- + K  (El / 4p / High / Ion) : 1905 / 3052 / 540 / 837
+  e- + Ar (El / Exc / Ion)       : 1035 / 149 / 340
+  Elastic (K-K / Ar-Ar / K-Ar)   : 7 / 2 / 18
+  Charge Exch (K+K / Ar+Ar / Ar+K): 18 / 2 / 0
+  e- + e- Coulomb Scattering     : 236751
+===========================================================================

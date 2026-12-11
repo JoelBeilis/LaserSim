@@ -1,0 +1,1069 @@
+Laser Config: 1064 nm | 2.50 J/pulse | 4-photon MPI | E_e0 = 0.32 eV | n_plasma = 1.00e+13 m^-3
+Gas Temp: 673.15 K (400.0 C) | x_K: 0.50 | dt: 2.0e-12 s | t_total: 20.0 ns | Elapsed: 122.01 s
+{Error: <a href="matlab: opentoline('C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\plot_sim_results.m',2,10)">File: plot_sim_results.m Line: 2 Column: 10</a>
+Local function name must be different from the script name.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_sim', 'C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\main_sim.m', 257)" style="font-weight:bold">main_sim</a> (<a href="matlab: opentoline('C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\main_sim.m',257,0)">line 257</a>)
+plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, grid, state);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+main_sim
+Laser Config: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 2.18e+15 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 50000 PIC-MCC steps (100.0 ns) with 355 nm laser...
+  Step 1000/50000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/50000 (t =  4.00 ns) | Active e-: 2001 | Collected(+):    0 | Lost(-):    0
+  Step 3000/50000 (t =  6.00 ns) | Active e-: 2994 | Collected(+):    9 | Lost(-):    0
+  Step 4000/50000 (t =  8.00 ns) | Active e-: 3968 | Collected(+):   37 | Lost(-):    0
+  Step 5000/50000 (t = 10.00 ns) | Active e-: 4946 | Collected(+):   59 | Lost(-):    0
+  Step 6000/50000 (t = 12.00 ns) | Active e-: 4940 | Collected(+):   67 | Lost(-):    0
+  Step 7000/50000 (t = 14.00 ns) | Active e-: 4931 | Collected(+):   77 | Lost(-):    0
+  Step 8000/50000 (t = 16.00 ns) | Active e-: 4926 | Collected(+):   83 | Lost(-):    0
+  Step 9000/50000 (t = 18.00 ns) | Active e-: 4922 | Collected(+):   90 | Lost(-):    0
+  Step 10000/50000 (t = 20.00 ns) | Active e-: 4915 | Collected(+):   98 | Lost(-):    0
+  Step 11000/50000 (t = 22.00 ns) | Active e-: 4917 | Collected(+):  102 | Lost(-):    0
+  Step 12000/50000 (t = 24.00 ns) | Active e-: 4915 | Collected(+):  107 | Lost(-):    0
+  Step 13000/50000 (t = 26.00 ns) | Active e-: 4916 | Collected(+):  110 | Lost(-):    0
+  Step 14000/50000 (t = 28.00 ns) | Active e-: 4916 | Collected(+):  115 | Lost(-):    0
+  Step 15000/50000 (t = 30.00 ns) | Active e-: 4917 | Collected(+):  119 | Lost(-):    0
+  Step 16000/50000 (t = 32.00 ns) | Active e-: 4917 | Collected(+):  123 | Lost(-):    0
+  Step 17000/50000 (t = 34.00 ns) | Active e-: 4914 | Collected(+):  127 | Lost(-):    0
+  Step 18000/50000 (t = 36.00 ns) | Active e-: 4915 | Collected(+):  131 | Lost(-):    0
+  Step 19000/50000 (t = 38.00 ns) | Active e-: 4911 | Collected(+):  137 | Lost(-):    0
+  Step 20000/50000 (t = 40.00 ns) | Active e-: 4912 | Collected(+):  139 | Lost(-):    0
+  Step 21000/50000 (t = 42.00 ns) | Active e-: 4914 | Collected(+):  142 | Lost(-):    0
+  Step 22000/50000 (t = 44.00 ns) | Active e-: 4917 | Collected(+):  143 | Lost(-):    0
+  Step 23000/50000 (t = 46.00 ns) | Active e-: 4919 | Collected(+):  145 | Lost(-):    0
+  Step 24000/50000 (t = 48.00 ns) | Active e-: 4916 | Collected(+):  147 | Lost(-):    0
+  Step 25000/50000 (t = 50.00 ns) | Active e-: 4920 | Collected(+):  148 | Lost(-):    0
+  Step 26000/50000 (t = 52.00 ns) | Active e-: 4916 | Collected(+):  153 | Lost(-):    0
+  Step 27000/50000 (t = 54.00 ns) | Active e-: 4920 | Collected(+):  154 | Lost(-):    0
+  Step 28000/50000 (t = 56.00 ns) | Active e-: 4924 | Collected(+):  157 | Lost(-):    0
+  Step 29000/50000 (t = 58.00 ns) | Active e-: 4927 | Collected(+):  159 | Lost(-):    0
+  Step 30000/50000 (t = 60.00 ns) | Active e-: 4929 | Collected(+):  160 | Lost(-):    0
+  Step 31000/50000 (t = 62.00 ns) | Active e-: 4929 | Collected(+):  160 | Lost(-):    0
+  Step 32000/50000 (t = 64.00 ns) | Active e-: 4931 | Collected(+):  160 | Lost(-):    0
+  Step 33000/50000 (t = 66.00 ns) | Active e-: 4929 | Collected(+):  161 | Lost(-):    0
+  Step 34000/50000 (t = 68.00 ns) | Active e-: 4926 | Collected(+):  162 | Lost(-):    0
+  Step 35000/50000 (t = 70.00 ns) | Active e-: 4928 | Collected(+):  163 | Lost(-):    0
+  Step 36000/50000 (t = 72.00 ns) | Active e-: 4932 | Collected(+):  163 | Lost(-):    0
+  Step 37000/50000 (t = 74.00 ns) | Active e-: 4938 | Collected(+):  163 | Lost(-):    0
+  Step 38000/50000 (t = 76.00 ns) | Active e-: 4938 | Collected(+):  164 | Lost(-):    0
+  Step 39000/50000 (t = 78.00 ns) | Active e-: 4938 | Collected(+):  165 | Lost(-):    0
+  Step 40000/50000 (t = 80.00 ns) | Active e-: 4938 | Collected(+):  166 | Lost(-):    0
+  Step 41000/50000 (t = 82.00 ns) | Active e-: 4942 | Collected(+):  167 | Lost(-):    0
+  Step 42000/50000 (t = 84.00 ns) | Active e-: 4942 | Collected(+):  167 | Lost(-):    0
+  Step 43000/50000 (t = 86.00 ns) | Active e-: 4946 | Collected(+):  167 | Lost(-):    0
+  Step 44000/50000 (t = 88.00 ns) | Active e-: 4947 | Collected(+):  167 | Lost(-):    0
+  Step 45000/50000 (t = 90.00 ns) | Active e-: 4948 | Collected(+):  168 | Lost(-):    0
+  Step 46000/50000 (t = 92.00 ns) | Active e-: 4948 | Collected(+):  168 | Lost(-):    0
+  Step 47000/50000 (t = 94.00 ns) | Active e-: 4952 | Collected(+):  168 | Lost(-):    0
+  Step 48000/50000 (t = 96.00 ns) | Active e-: 4952 | Collected(+):  168 | Lost(-):    0
+  Step 49000/50000 (t = 98.00 ns) | Active e-: 4952 | Collected(+):  168 | Lost(-):    0
+  Step 50000/50000 (t = 100.00 ns) | Active e-: 4951 | Collected(+):  168 | Lost(-):    0
+
+Completed 50000 PIC-MCC steps in 637.19 seconds (78.5 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 168 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 75 electrons
+  Active Electrons In-Flight: 4951 electrons
+  Ions Neutralized at (-)   : 12 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 5893 / 1080 / 193 / 193
+    e- + Ar (El / Exc / Ion)       : 294 / 0 / 1
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 6 / 4 / 10
+    Charge Exch (K+K / Ar+Ar / Ar+K): 12 / 0 / 0
+    e- + e- Coulomb Scattering     : 49190
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 100.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.1817e+18 |     99.9965% |     39.5595%
+  K+              |     2.8295e+14 |      0.0035% |      0.0014%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2500e+19 |    100.0000% |     60.4392%
+===========================================================================
+
+main_sim
+Laser Config: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 2.18e+15 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 10000 PIC-MCC steps (20.0 ns) with 355 nm laser...
+  Step 1000/10000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/10000 (t =  4.00 ns) | Active e-: 2000 | Collected(+):    0 | Lost(-):    0
+  Step 3000/10000 (t =  6.00 ns) | Active e-: 3000 | Collected(+):    0 | Lost(-):    0
+  Step 4000/10000 (t =  8.00 ns) | Active e-: 3987 | Collected(+):   14 | Lost(-):    0
+  Step 5000/10000 (t = 10.00 ns) | Active e-: 4977 | Collected(+):   24 | Lost(-):    0
+  Step 6000/10000 (t = 12.00 ns) | Active e-: 4967 | Collected(+):   36 | Lost(-):    0
+  Step 7000/10000 (t = 14.00 ns) | Active e-: 4965 | Collected(+):   40 | Lost(-):    0
+  Step 8000/10000 (t = 16.00 ns) | Active e-: 4968 | Collected(+):   42 | Lost(-):    0
+  Step 9000/10000 (t = 18.00 ns) | Active e-: 4965 | Collected(+):   46 | Lost(-):    0
+  Step 10000/10000 (t = 20.00 ns) | Active e-: 4965 | Collected(+):   50 | Lost(-):    0
+
+Completed 10000 PIC-MCC steps in 121.66 seconds (82.2 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 50 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 4 electrons
+  Active Electrons In-Flight: 4965 electrons
+  Ions Neutralized at (-)   : 1 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 984 / 175 / 16 / 19
+    e- + Ar (El / Exc / Ion)       : 36 / 0 / 0
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 1 / 0 / 2
+    Charge Exch (K+K / Ar+Ar / Ar+K): 2 / 0 / 0
+    e- + e- Coulomb Scattering     : 8689
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 20.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.3183e+18 |     99.9967% |     39.9562%
+  K+              |     2.7399e+14 |      0.0033% |      0.0013%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2500e+19 |    100.0000% |     60.0424%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_162542_355nm_673K_20ns
+!git add .
+warning: in the working copy of 'Sim_Results/Run_2026-12-10_162542_355nm_673K_20ns/summary_report.txt', LF will be replaced by CRLF the next time Git touches it
+!git commit -m "sim saves to files on system"
+[main b7e9543] sim saves to files on system
+ 4 files changed, 18 insertions(+)
+ create mode 100644 Sim_Results/Run_2026-12-10_162542_355nm_673K_20ns/plots.fig
+ create mode 100644 Sim_Results/Run_2026-12-10_162542_355nm_673K_20ns/plots.png
+ create mode 100644 Sim_Results/Run_2026-12-10_162542_355nm_673K_20ns/sim_data.mat
+ create mode 100644 Sim_Results/Run_2026-12-10_162542_355nm_673K_20ns/summary_report.txt
+!git push
+To https://github.com/JoelBeilis/LaserSim.git
+   86acc50..b7e9543  main -> main
+main_sim
+{Unrecognized field name "Lx".
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_sim', 'C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\main_sim.m', 52)" style="font-weight:bold">main_sim</a> (<a href="matlab: opentoline('C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\main_sim.m',52,0)">line 52</a>)
+cfg.x_mag = cfg.Lx / 2;           % Centered at x = 40 mm
+            ^^^^^^
+} 
+main_sim
+Laser Config: 532 nm | 1.40 J/pulse | 2-photon MPI | E_e0 = 0.32 eV | n_plasma = 7.10e+16 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 40000 PIC-MCC steps (80.0 ns) with 532 nm laser...
+  Step 1000/40000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/40000 (t =  4.00 ns) | Active e-: 2000 | Collected(+):    0 | Lost(-):    0
+  Step 3000/40000 (t =  6.00 ns) | Active e-: 3004 | Collected(+):    0 | Lost(-):    0
+  Step 4000/40000 (t =  8.00 ns) | Active e-: 4015 | Collected(+):    0 | Lost(-):    0
+  Step 5000/40000 (t = 10.00 ns) | Active e-: 5025 | Collected(+):    4 | Lost(-):    0
+  Step 6000/40000 (t = 12.00 ns) | Active e-: 5033 | Collected(+):   12 | Lost(-):    0
+  Step 7000/40000 (t = 14.00 ns) | Active e-: 5039 | Collected(+):   20 | Lost(-):    1
+  Step 8000/40000 (t = 16.00 ns) | Active e-: 5051 | Collected(+):   26 | Lost(-):    1
+  Step 9000/40000 (t = 18.00 ns) | Active e-: 5056 | Collected(+):   32 | Lost(-):    1
+  Step 10000/40000 (t = 20.00 ns) | Active e-: 5064 | Collected(+):   32 | Lost(-):    1
+  Step 11000/40000 (t = 22.00 ns) | Active e-: 5074 | Collected(+):   32 | Lost(-):    1
+  Step 12000/40000 (t = 24.00 ns) | Active e-: 5070 | Collected(+):   32 | Lost(-):    1
+  Step 13000/40000 (t = 26.00 ns) | Active e-: 5063 | Collected(+):   32 | Lost(-):    1
+  Step 14000/40000 (t = 28.00 ns) | Active e-: 5039 | Collected(+):   32 | Lost(-):    1
+  Step 15000/40000 (t = 30.00 ns) | Active e-: 5015 | Collected(+):   32 | Lost(-):    1
+  Step 16000/40000 (t = 32.00 ns) | Active e-: 4989 | Collected(+):   32 | Lost(-):    1
+  Step 17000/40000 (t = 34.00 ns) | Active e-: 4965 | Collected(+):   32 | Lost(-):    1
+  Step 18000/40000 (t = 36.00 ns) | Active e-: 4945 | Collected(+):   32 | Lost(-):    1
+  Step 19000/40000 (t = 38.00 ns) | Active e-: 4931 | Collected(+):   32 | Lost(-):    1
+  Step 20000/40000 (t = 40.00 ns) | Active e-: 4910 | Collected(+):   32 | Lost(-):    1
+  Step 21000/40000 (t = 42.00 ns) | Active e-: 4889 | Collected(+):   32 | Lost(-):    1
+  Step 22000/40000 (t = 44.00 ns) | Active e-: 4859 | Collected(+):   32 | Lost(-):    1
+  Step 23000/40000 (t = 46.00 ns) | Active e-: 4838 | Collected(+):   32 | Lost(-):    1
+  Step 24000/40000 (t = 48.00 ns) | Active e-: 4808 | Collected(+):   32 | Lost(-):    1
+  Step 25000/40000 (t = 50.00 ns) | Active e-: 4786 | Collected(+):   32 | Lost(-):    1
+  Step 26000/40000 (t = 52.00 ns) | Active e-: 4775 | Collected(+):   32 | Lost(-):    1
+  Step 27000/40000 (t = 54.00 ns) | Active e-: 4740 | Collected(+):   32 | Lost(-):    1
+  Step 28000/40000 (t = 56.00 ns) | Active e-: 4709 | Collected(+):   32 | Lost(-):    1
+  Step 29000/40000 (t = 58.00 ns) | Active e-: 4666 | Collected(+):   32 | Lost(-):    1
+  Step 30000/40000 (t = 60.00 ns) | Active e-: 4643 | Collected(+):   32 | Lost(-):    1
+  Step 31000/40000 (t = 62.00 ns) | Active e-: 4621 | Collected(+):   32 | Lost(-):    1
+  Step 32000/40000 (t = 64.00 ns) | Active e-: 4596 | Collected(+):   32 | Lost(-):    1
+  Step 33000/40000 (t = 66.00 ns) | Active e-: 4563 | Collected(+):   32 | Lost(-):    1
+  Step 34000/40000 (t = 68.00 ns) | Active e-: 4529 | Collected(+):   32 | Lost(-):    1
+  Step 35000/40000 (t = 70.00 ns) | Active e-: 4502 | Collected(+):   32 | Lost(-):    1
+  Step 36000/40000 (t = 72.00 ns) | Active e-: 4472 | Collected(+):   32 | Lost(-):    1
+  Step 37000/40000 (t = 74.00 ns) | Active e-: 4444 | Collected(+):   32 | Lost(-):    1
+  Step 38000/40000 (t = 76.00 ns) | Active e-: 4419 | Collected(+):   32 | Lost(-):    1
+  Step 39000/40000 (t = 78.00 ns) | Active e-: 4400 | Collected(+):   32 | Lost(-):    1
+  Step 40000/40000 (t = 80.00 ns) | Active e-: 4372 | Collected(+):   32 | Lost(-):    1
+
+Completed 40000 PIC-MCC steps in 309.38 seconds (129.3 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 32 electrons
+  Electrode (-) Loss        : 1 electrons
+  Chamber Wall Loss         : 1772 electrons
+  Active Electrons In-Flight: 4372 electrons
+  Ions Neutralized at (-)   : 107 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 1905 / 3052 / 540 / 837
+    e- + Ar (El / Exc / Ion)       : 1035 / 149 / 340
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 7 / 2 / 18
+    Charge Exch (K+K / Ar+Ar / Ar+K): 18 / 2 / 0
+    e- + e- Coulomb Scattering     : 236751
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     7.7467e+18 |     99.8694% |     38.7369%
+  K+              |     1.0035e+16 |      0.1294% |      0.0502%
+  K^2+            |     9.2322e+13 |      0.0012% |      0.0005%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2241e+19 |     99.9955% |     61.2097%
+  Ar+             |     5.4683e+14 |      0.0045% |      0.0027%
+  Ar^2+           |     5.3262e+12 |      0.0000% |      0.0000%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_164806_532nm_673K_80ns
+main_sim
+Laser Config: 532 nm | 1.40 J/pulse | 2-photon MPI | E_e0 = 0.32 eV | n_plasma = 7.10e+16 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 40000 PIC-MCC steps (80.0 ns) with 532 nm laser...
+  Step 1000/40000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/40000 (t =  4.00 ns) | Active e-: 2000 | Collected(+):    0 | Lost(-):    0
+  Step 3000/40000 (t =  6.00 ns) | Active e-: 3002 | Collected(+):    1 | Lost(-):    0
+  Step 4000/40000 (t =  8.00 ns) | Active e-: 4014 | Collected(+):    3 | Lost(-):    0
+  Step 5000/40000 (t = 10.00 ns) | Active e-: 5024 | Collected(+):    6 | Lost(-):    0
+  Step 6000/40000 (t = 12.00 ns) | Active e-: 5036 | Collected(+):   16 | Lost(-):    0
+  Step 7000/40000 (t = 14.00 ns) | Active e-: 5049 | Collected(+):   22 | Lost(-):    0
+  Step 8000/40000 (t = 16.00 ns) | Active e-: 5056 | Collected(+):   32 | Lost(-):    0
+  Step 9000/40000 (t = 18.00 ns) | Active e-: 5062 | Collected(+):   34 | Lost(-):    0
+  Step 10000/40000 (t = 20.00 ns) | Active e-: 5072 | Collected(+):   34 | Lost(-):    0
+  Step 11000/40000 (t = 22.00 ns) | Active e-: 5072 | Collected(+):   34 | Lost(-):    0
+  Step 12000/40000 (t = 24.00 ns) | Active e-: 5054 | Collected(+):   34 | Lost(-):    0
+  Step 13000/40000 (t = 26.00 ns) | Active e-: 5040 | Collected(+):   34 | Lost(-):    0
+  Step 14000/40000 (t = 28.00 ns) | Active e-: 5022 | Collected(+):   34 | Lost(-):    0
+  Step 15000/40000 (t = 30.00 ns) | Active e-: 5008 | Collected(+):   34 | Lost(-):    0
+  Step 16000/40000 (t = 32.00 ns) | Active e-: 4979 | Collected(+):   34 | Lost(-):    0
+  Step 17000/40000 (t = 34.00 ns) | Active e-: 4967 | Collected(+):   34 | Lost(-):    0
+  Step 18000/40000 (t = 36.00 ns) | Active e-: 4947 | Collected(+):   34 | Lost(-):    0
+  Step 19000/40000 (t = 38.00 ns) | Active e-: 4930 | Collected(+):   34 | Lost(-):    0
+  Step 20000/40000 (t = 40.00 ns) | Active e-: 4911 | Collected(+):   34 | Lost(-):    0
+  Step 21000/40000 (t = 42.00 ns) | Active e-: 4885 | Collected(+):   34 | Lost(-):    0
+  Step 22000/40000 (t = 44.00 ns) | Active e-: 4858 | Collected(+):   34 | Lost(-):    0
+  Step 23000/40000 (t = 46.00 ns) | Active e-: 4833 | Collected(+):   34 | Lost(-):    0
+  Step 24000/40000 (t = 48.00 ns) | Active e-: 4805 | Collected(+):   34 | Lost(-):    0
+  Step 25000/40000 (t = 50.00 ns) | Active e-: 4780 | Collected(+):   34 | Lost(-):    0
+  Step 26000/40000 (t = 52.00 ns) | Active e-: 4746 | Collected(+):   34 | Lost(-):    0
+  Step 27000/40000 (t = 54.00 ns) | Active e-: 4730 | Collected(+):   34 | Lost(-):    0
+  Step 28000/40000 (t = 56.00 ns) | Active e-: 4694 | Collected(+):   34 | Lost(-):    0
+  Step 29000/40000 (t = 58.00 ns) | Active e-: 4658 | Collected(+):   34 | Lost(-):    0
+  Step 30000/40000 (t = 60.00 ns) | Active e-: 4633 | Collected(+):   34 | Lost(-):    0
+  Step 31000/40000 (t = 62.00 ns) | Active e-: 4606 | Collected(+):   34 | Lost(-):    0
+  Step 32000/40000 (t = 64.00 ns) | Active e-: 4586 | Collected(+):   34 | Lost(-):    0
+  Step 33000/40000 (t = 66.00 ns) | Active e-: 4572 | Collected(+):   34 | Lost(-):    0
+  Step 34000/40000 (t = 68.00 ns) | Active e-: 4539 | Collected(+):   34 | Lost(-):    0
+  Step 35000/40000 (t = 70.00 ns) | Active e-: 4504 | Collected(+):   34 | Lost(-):    0
+  Step 36000/40000 (t = 72.00 ns) | Active e-: 4470 | Collected(+):   34 | Lost(-):    0
+  Step 37000/40000 (t = 74.00 ns) | Active e-: 4434 | Collected(+):   34 | Lost(-):    0
+  Step 38000/40000 (t = 76.00 ns) | Active e-: 4414 | Collected(+):   34 | Lost(-):    0
+  Step 39000/40000 (t = 78.00 ns) | Active e-: 4383 | Collected(+):   34 | Lost(-):    0
+  Step 40000/40000 (t = 80.00 ns) | Active e-: 4358 | Collected(+):   34 | Lost(-):    0
+
+Completed 40000 PIC-MCC steps in 276.91 seconds (144.5 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 34 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 1775 electrons
+  Active Electrons In-Flight: 4358 electrons
+  Ions Neutralized at (-)   : 97 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 1794 / 2975 / 541 / 808
+    e- + Ar (El / Exc / Ion)       : 964 / 141 / 359
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 9 / 2 / 20
+    Charge Exch (K+K / Ar+Ar / Ar+K): 28 / 0 / 1
+    e- + e- Coulomb Scattering     : 197312
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     7.7375e+18 |     99.8690% |     38.7313%
+  K+              |     1.0093e+16 |      0.1303% |      0.0505%
+  K^2+            |     5.3262e+13 |      0.0007% |      0.0003%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2229e+19 |     99.9953% |     61.2150%
+  Ar+             |     5.7701e+14 |      0.0047% |      0.0029%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_165606_532nm_673K_80ns
+main_sim
+Laser Config: 532 nm | 1.40 J/pulse | 2-photon MPI | E_e0 = 0.32 eV | n_plasma = 7.12e+15 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 40000 PIC-MCC steps (80.0 ns) with 532 nm laser...
+  Step 1000/40000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/40000 (t =  4.00 ns) | Active e-: 2000 | Collected(+):    0 | Lost(-):    0
+  Step 3000/40000 (t =  6.00 ns) | Active e-: 3000 | Collected(+):    0 | Lost(-):    0
+  Step 4000/40000 (t =  8.00 ns) | Active e-: 3994 | Collected(+):    6 | Lost(-):    0
+  Step 5000/40000 (t = 10.00 ns) | Active e-: 4988 | Collected(+):   12 | Lost(-):    0
+  Step 6000/40000 (t = 12.00 ns) | Active e-: 4984 | Collected(+):   16 | Lost(-):    0
+  Step 7000/40000 (t = 14.00 ns) | Active e-: 4983 | Collected(+):   16 | Lost(-):    0
+  Step 8000/40000 (t = 16.00 ns) | Active e-: 4981 | Collected(+):   19 | Lost(-):    0
+  Step 9000/40000 (t = 18.00 ns) | Active e-: 4981 | Collected(+):   21 | Lost(-):    0
+  Step 10000/40000 (t = 20.00 ns) | Active e-: 4982 | Collected(+):   23 | Lost(-):    0
+  Step 11000/40000 (t = 22.00 ns) | Active e-: 4979 | Collected(+):   26 | Lost(-):    0
+  Step 12000/40000 (t = 24.00 ns) | Active e-: 4979 | Collected(+):   28 | Lost(-):    0
+  Step 13000/40000 (t = 26.00 ns) | Active e-: 4985 | Collected(+):   29 | Lost(-):    0
+  Step 14000/40000 (t = 28.00 ns) | Active e-: 4983 | Collected(+):   31 | Lost(-):    0
+  Step 15000/40000 (t = 30.00 ns) | Active e-: 4984 | Collected(+):   32 | Lost(-):    0
+  Step 16000/40000 (t = 32.00 ns) | Active e-: 4982 | Collected(+):   36 | Lost(-):    0
+  Step 17000/40000 (t = 34.00 ns) | Active e-: 4988 | Collected(+):   37 | Lost(-):    0
+  Step 18000/40000 (t = 36.00 ns) | Active e-: 4993 | Collected(+):   39 | Lost(-):    0
+  Step 19000/40000 (t = 38.00 ns) | Active e-: 5000 | Collected(+):   41 | Lost(-):    0
+  Step 20000/40000 (t = 40.00 ns) | Active e-: 4994 | Collected(+):   47 | Lost(-):    0
+  Step 21000/40000 (t = 42.00 ns) | Active e-: 5002 | Collected(+):   49 | Lost(-):    0
+  Step 22000/40000 (t = 44.00 ns) | Active e-: 5007 | Collected(+):   52 | Lost(-):    0
+  Step 23000/40000 (t = 46.00 ns) | Active e-: 5014 | Collected(+):   53 | Lost(-):    0
+  Step 24000/40000 (t = 48.00 ns) | Active e-: 5018 | Collected(+):   55 | Lost(-):    0
+  Step 25000/40000 (t = 50.00 ns) | Active e-: 5027 | Collected(+):   57 | Lost(-):    0
+  Step 26000/40000 (t = 52.00 ns) | Active e-: 5023 | Collected(+):   61 | Lost(-):    0
+  Step 27000/40000 (t = 54.00 ns) | Active e-: 5027 | Collected(+):   64 | Lost(-):    0
+  Step 28000/40000 (t = 56.00 ns) | Active e-: 5034 | Collected(+):   64 | Lost(-):    0
+  Step 29000/40000 (t = 58.00 ns) | Active e-: 5037 | Collected(+):   65 | Lost(-):    0
+  Step 30000/40000 (t = 60.00 ns) | Active e-: 5043 | Collected(+):   66 | Lost(-):    0
+  Step 31000/40000 (t = 62.00 ns) | Active e-: 5054 | Collected(+):   66 | Lost(-):    0
+  Step 32000/40000 (t = 64.00 ns) | Active e-: 5060 | Collected(+):   66 | Lost(-):    0
+  Step 33000/40000 (t = 66.00 ns) | Active e-: 5070 | Collected(+):   66 | Lost(-):    0
+  Step 34000/40000 (t = 68.00 ns) | Active e-: 5070 | Collected(+):   66 | Lost(-):    0
+  Step 35000/40000 (t = 70.00 ns) | Active e-: 5075 | Collected(+):   66 | Lost(-):    0
+  Step 36000/40000 (t = 72.00 ns) | Active e-: 5075 | Collected(+):   66 | Lost(-):    0
+  Step 37000/40000 (t = 74.00 ns) | Active e-: 5080 | Collected(+):   66 | Lost(-):    0
+  Step 38000/40000 (t = 76.00 ns) | Active e-: 5080 | Collected(+):   66 | Lost(-):    0
+  Step 39000/40000 (t = 78.00 ns) | Active e-: 5075 | Collected(+):   66 | Lost(-):    0
+  Step 40000/40000 (t = 80.00 ns) | Active e-: 5076 | Collected(+):   66 | Lost(-):    0
+
+Completed 40000 PIC-MCC steps in 263.49 seconds (151.8 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 66 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 117 electrons
+  Active Electrons In-Flight: 5076 electrons
+  Ions Neutralized at (-)   : 15 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 4243 / 862 / 208 / 258
+    e- + Ar (El / Exc / Ion)       : 290 / 1 / 1
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 4 / 4 / 6
+    Charge Exch (K+K / Ar+Ar / Ar+K): 6 / 0 / 0
+    e- + e- Coulomb Scattering     : 325558
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.1308e+18 |     99.9885% |     39.4109%
+  K+              |     9.3324e+14 |      0.0115% |      0.0045%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2499e+19 |    100.0000% |     60.5846%
+  Ar+             |     1.7800e+11 |      0.0000% |      0.0000%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_170244_532nm_673K_80ns
+main_sim
+Laser Config: 532 nm | 1.40 J/pulse | 2-photon MPI | E_e0 = 0.32 eV | n_plasma = 2.85e+15 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 40000 PIC-MCC steps (80.0 ns) with 532 nm laser...
+  Step 1000/40000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/40000 (t =  4.00 ns) | Active e-: 2000 | Collected(+):    0 | Lost(-):    0
+  Step 3000/40000 (t =  6.00 ns) | Active e-: 3000 | Collected(+):    0 | Lost(-):    0
+  Step 4000/40000 (t =  8.00 ns) | Active e-: 3997 | Collected(+):    3 | Lost(-):    0
+  Step 5000/40000 (t = 10.00 ns) | Active e-: 4991 | Collected(+):    9 | Lost(-):    0
+  Step 6000/40000 (t = 12.00 ns) | Active e-: 4984 | Collected(+):   16 | Lost(-):    0
+  Step 7000/40000 (t = 14.00 ns) | Active e-: 4979 | Collected(+):   21 | Lost(-):    0
+  Step 8000/40000 (t = 16.00 ns) | Active e-: 4976 | Collected(+):   24 | Lost(-):    0
+  Step 9000/40000 (t = 18.00 ns) | Active e-: 4974 | Collected(+):   25 | Lost(-):    0
+  Step 10000/40000 (t = 20.00 ns) | Active e-: 4970 | Collected(+):   29 | Lost(-):    0
+  Step 11000/40000 (t = 22.00 ns) | Active e-: 4970 | Collected(+):   29 | Lost(-):    0
+  Step 12000/40000 (t = 24.00 ns) | Active e-: 4967 | Collected(+):   31 | Lost(-):    0
+  Step 13000/40000 (t = 26.00 ns) | Active e-: 4964 | Collected(+):   34 | Lost(-):    0
+  Step 14000/40000 (t = 28.00 ns) | Active e-: 4962 | Collected(+):   36 | Lost(-):    0
+  Step 15000/40000 (t = 30.00 ns) | Active e-: 4961 | Collected(+):   37 | Lost(-):    0
+  Step 16000/40000 (t = 32.00 ns) | Active e-: 4959 | Collected(+):   39 | Lost(-):    0
+  Step 17000/40000 (t = 34.00 ns) | Active e-: 4958 | Collected(+):   40 | Lost(-):    0
+  Step 18000/40000 (t = 36.00 ns) | Active e-: 4958 | Collected(+):   40 | Lost(-):    0
+  Step 19000/40000 (t = 38.00 ns) | Active e-: 4957 | Collected(+):   41 | Lost(-):    0
+  Step 20000/40000 (t = 40.00 ns) | Active e-: 4956 | Collected(+):   42 | Lost(-):    0
+  Step 21000/40000 (t = 42.00 ns) | Active e-: 4954 | Collected(+):   44 | Lost(-):    0
+  Step 22000/40000 (t = 44.00 ns) | Active e-: 4953 | Collected(+):   45 | Lost(-):    0
+  Step 23000/40000 (t = 46.00 ns) | Active e-: 4952 | Collected(+):   46 | Lost(-):    0
+  Step 24000/40000 (t = 48.00 ns) | Active e-: 4950 | Collected(+):   48 | Lost(-):    0
+  Step 25000/40000 (t = 50.00 ns) | Active e-: 4949 | Collected(+):   49 | Lost(-):    0
+  Step 26000/40000 (t = 52.00 ns) | Active e-: 4947 | Collected(+):   51 | Lost(-):    0
+  Step 27000/40000 (t = 54.00 ns) | Active e-: 4945 | Collected(+):   53 | Lost(-):    0
+  Step 28000/40000 (t = 56.00 ns) | Active e-: 4944 | Collected(+):   54 | Lost(-):    0
+  Step 29000/40000 (t = 58.00 ns) | Active e-: 4944 | Collected(+):   54 | Lost(-):    0
+  Step 30000/40000 (t = 60.00 ns) | Active e-: 4943 | Collected(+):   55 | Lost(-):    0
+  Step 31000/40000 (t = 62.00 ns) | Active e-: 4944 | Collected(+):   55 | Lost(-):    0
+  Step 32000/40000 (t = 64.00 ns) | Active e-: 4943 | Collected(+):   56 | Lost(-):    0
+  Step 33000/40000 (t = 66.00 ns) | Active e-: 4943 | Collected(+):   56 | Lost(-):    0
+  Step 34000/40000 (t = 68.00 ns) | Active e-: 4944 | Collected(+):   56 | Lost(-):    0
+  Step 35000/40000 (t = 70.00 ns) | Active e-: 4942 | Collected(+):   58 | Lost(-):    0
+  Step 36000/40000 (t = 72.00 ns) | Active e-: 4942 | Collected(+):   58 | Lost(-):    0
+  Step 37000/40000 (t = 74.00 ns) | Active e-: 4943 | Collected(+):   58 | Lost(-):    0
+  Step 38000/40000 (t = 76.00 ns) | Active e-: 4943 | Collected(+):   58 | Lost(-):    0
+  Step 39000/40000 (t = 78.00 ns) | Active e-: 4943 | Collected(+):   58 | Lost(-):    0
+  Step 40000/40000 (t = 80.00 ns) | Active e-: 4941 | Collected(+):   60 | Lost(-):    0
+
+Completed 40000 PIC-MCC steps in 245.18 seconds (163.1 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 60 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 2 electrons
+  Active Electrons In-Flight: 4941 electrons
+  Ions Neutralized at (-)   : 0 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 447 / 19 / 1 / 3
+    e- + Ar (El / Exc / Ion)       : 160 / 0 / 0
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 1 / 7 / 7
+    Charge Exch (K+K / Ar+Ar / Ar+K): 0 / 0 / 0
+    e- + e- Coulomb Scattering     : 332973
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.3083e+17 |     99.9571% |      3.9884%
+  K+              |     3.5621e+14 |      0.0429% |      0.0017%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     2.0000e+19 |    100.0000% |     96.0099%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_170931_532nm_673K_80ns
+main_sim
+Laser Config: 1064 nm | 2.50 J/pulse | 4-photon MPI | E_e0 = 0.32 eV | n_plasma = 1.00e+13 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 40000 PIC-MCC steps (80.0 ns) with 1064 nm laser...
+  Step 1000/40000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/40000 (t =  4.00 ns) | Active e-: 2000 | Collected(+):    0 | Lost(-):    0
+  Step 3000/40000 (t =  6.00 ns) | Active e-: 3000 | Collected(+):    0 | Lost(-):    0
+  Step 4000/40000 (t =  8.00 ns) | Active e-: 3999 | Collected(+):    1 | Lost(-):    0
+  Step 5000/40000 (t = 10.00 ns) | Active e-: 4880 | Collected(+):  124 | Lost(-):    0
+  Step 6000/40000 (t = 12.00 ns) | Active e-: 4473 | Collected(+):  533 | Lost(-):    0
+  Step 7000/40000 (t = 14.00 ns) | Active e-: 3742 | Collected(+): 1265 | Lost(-):    0
+  Step 8000/40000 (t = 16.00 ns) | Active e-: 2935 | Collected(+): 2072 | Lost(-):    0
+  Step 9000/40000 (t = 18.00 ns) | Active e-: 2188 | Collected(+): 2813 | Lost(-):    0
+  Step 10000/40000 (t = 20.00 ns) | Active e-: 1398 | Collected(+): 3601 | Lost(-):    0
+  Step 11000/40000 (t = 22.00 ns) | Active e-:  619 | Collected(+): 4378 | Lost(-):    0
+  Step 12000/40000 (t = 24.00 ns) | Active e-:  184 | Collected(+): 4812 | Lost(-):    0
+  Step 13000/40000 (t = 26.00 ns) | Active e-:   99 | Collected(+): 4894 | Lost(-):    0
+  Step 14000/40000 (t = 28.00 ns) | Active e-:   75 | Collected(+): 4917 | Lost(-):    0
+  Step 15000/40000 (t = 30.00 ns) | Active e-:   62 | Collected(+): 4929 | Lost(-):    0
+  Step 16000/40000 (t = 32.00 ns) | Active e-:   47 | Collected(+): 4942 | Lost(-):    0
+  Step 17000/40000 (t = 34.00 ns) | Active e-:   34 | Collected(+): 4954 | Lost(-):    0
+  Step 18000/40000 (t = 36.00 ns) | Active e-:   26 | Collected(+): 4958 | Lost(-):    0
+  Step 19000/40000 (t = 38.00 ns) | Active e-:   16 | Collected(+): 4966 | Lost(-):    0
+  Step 20000/40000 (t = 40.00 ns) | Active e-:   13 | Collected(+): 4968 | Lost(-):    0
+  Step 21000/40000 (t = 42.00 ns) | Active e-:    8 | Collected(+): 4972 | Lost(-):    0
+  Step 22000/40000 (t = 44.00 ns) | Active e-:    5 | Collected(+): 4974 | Lost(-):    0
+  Step 23000/40000 (t = 46.00 ns) | Active e-:    2 | Collected(+): 4976 | Lost(-):    0
+  Step 24000/40000 (t = 48.00 ns) | Active e-:    1 | Collected(+): 4977 | Lost(-):    0
+  Step 25000/40000 (t = 50.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 26000/40000 (t = 52.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 27000/40000 (t = 54.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 28000/40000 (t = 56.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 29000/40000 (t = 58.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 30000/40000 (t = 60.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 31000/40000 (t = 62.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 32000/40000 (t = 64.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 33000/40000 (t = 66.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 34000/40000 (t = 68.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 35000/40000 (t = 70.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 36000/40000 (t = 72.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 37000/40000 (t = 74.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 38000/40000 (t = 76.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 39000/40000 (t = 78.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+  Step 40000/40000 (t = 80.00 ns) | Active e-:    0 | Collected(+): 4977 | Lost(-):    0
+
+Completed 40000 PIC-MCC steps in 190.70 seconds (209.7 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 4977 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 42 electrons
+  Active Electrons In-Flight: 0 electrons
+  Ions Neutralized at (-)   : 1 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 94 / 29 / 8 / 19
+    e- + Ar (El / Exc / Ion)       : 180 / 3 / 0
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 0 / 10 / 8
+    Charge Exch (K+K / Ar+Ar / Ar+K): 0 / 0 / 0
+    e- + e- Coulomb Scattering     : 228
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.1833e+17 |     99.9998% |      3.9308%
+  K+              |     1.2545e+12 |      0.0002% |      0.0000%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     2.0000e+19 |    100.0000% |     96.0692%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_171320_1064nm_673K_80ns
+main_sim
+Laser Config: 1064 nm | 2.50 J/pulse | 4-photon MPI | E_e0 = 0.32 eV | n_plasma = 1.00e+13 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 40000 PIC-MCC steps (80.0 ns) with 1064 nm laser...
+  Step 1000/40000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/40000 (t =  4.00 ns) | Active e-: 2000 | Collected(+):    0 | Lost(-):    0
+  Step 3000/40000 (t =  6.00 ns) | Active e-: 3001 | Collected(+):    0 | Lost(-):    0
+  Step 4000/40000 (t =  8.00 ns) | Active e-: 4003 | Collected(+):    1 | Lost(-):    0
+  Step 5000/40000 (t = 10.00 ns) | Active e-: 4918 | Collected(+):   96 | Lost(-):    0
+  Step 6000/40000 (t = 12.00 ns) | Active e-: 4550 | Collected(+):  483 | Lost(-):    0
+  Step 7000/40000 (t = 14.00 ns) | Active e-: 3888 | Collected(+): 1162 | Lost(-):    0
+  Step 8000/40000 (t = 16.00 ns) | Active e-: 3201 | Collected(+): 1867 | Lost(-):    0
+  Step 9000/40000 (t = 18.00 ns) | Active e-: 2436 | Collected(+): 2637 | Lost(-):    0
+  Step 10000/40000 (t = 20.00 ns) | Active e-: 1698 | Collected(+): 3378 | Lost(-):    0
+  Step 11000/40000 (t = 22.00 ns) | Active e-: 1015 | Collected(+): 4057 | Lost(-):    0
+  Step 12000/40000 (t = 24.00 ns) | Active e-:  566 | Collected(+): 4505 | Lost(-):    0
+  Step 13000/40000 (t = 26.00 ns) | Active e-:  405 | Collected(+): 4660 | Lost(-):    0
+  Step 14000/40000 (t = 28.00 ns) | Active e-:  319 | Collected(+): 4737 | Lost(-):    0
+  Step 15000/40000 (t = 30.00 ns) | Active e-:  250 | Collected(+): 4791 | Lost(-):    0
+  Step 16000/40000 (t = 32.00 ns) | Active e-:  187 | Collected(+): 4846 | Lost(-):    0
+  Step 17000/40000 (t = 34.00 ns) | Active e-:  133 | Collected(+): 4893 | Lost(-):    0
+  Step 18000/40000 (t = 36.00 ns) | Active e-:  103 | Collected(+): 4916 | Lost(-):    0
+  Step 19000/40000 (t = 38.00 ns) | Active e-:   72 | Collected(+): 4942 | Lost(-):    0
+  Step 20000/40000 (t = 40.00 ns) | Active e-:   57 | Collected(+): 4951 | Lost(-):    0
+  Step 21000/40000 (t = 42.00 ns) | Active e-:   41 | Collected(+): 4962 | Lost(-):    0
+  Step 22000/40000 (t = 44.00 ns) | Active e-:   30 | Collected(+): 4971 | Lost(-):    0
+  Step 23000/40000 (t = 46.00 ns) | Active e-:   24 | Collected(+): 4976 | Lost(-):    0
+  Step 24000/40000 (t = 48.00 ns) | Active e-:   19 | Collected(+): 4980 | Lost(-):    0
+  Step 25000/40000 (t = 50.00 ns) | Active e-:   16 | Collected(+): 4982 | Lost(-):    0
+  Step 26000/40000 (t = 52.00 ns) | Active e-:   15 | Collected(+): 4983 | Lost(-):    0
+  Step 27000/40000 (t = 54.00 ns) | Active e-:   12 | Collected(+): 4985 | Lost(-):    0
+  Step 28000/40000 (t = 56.00 ns) | Active e-:    8 | Collected(+): 4989 | Lost(-):    0
+  Step 29000/40000 (t = 58.00 ns) | Active e-:    5 | Collected(+): 4991 | Lost(-):    0
+  Step 30000/40000 (t = 60.00 ns) | Active e-:    4 | Collected(+): 4992 | Lost(-):    0
+  Step 31000/40000 (t = 62.00 ns) | Active e-:    3 | Collected(+): 4993 | Lost(-):    0
+  Step 32000/40000 (t = 64.00 ns) | Active e-:    3 | Collected(+): 4993 | Lost(-):    0
+  Step 33000/40000 (t = 66.00 ns) | Active e-:    0 | Collected(+): 4995 | Lost(-):    0
+  Step 34000/40000 (t = 68.00 ns) | Active e-:    0 | Collected(+): 4995 | Lost(-):    0
+  Step 35000/40000 (t = 70.00 ns) | Active e-:    0 | Collected(+): 4995 | Lost(-):    0
+  Step 36000/40000 (t = 72.00 ns) | Active e-:    0 | Collected(+): 4995 | Lost(-):    0
+  Step 37000/40000 (t = 74.00 ns) | Active e-:    0 | Collected(+): 4995 | Lost(-):    0
+  Step 38000/40000 (t = 76.00 ns) | Active e-:    0 | Collected(+): 4995 | Lost(-):    0
+  Step 39000/40000 (t = 78.00 ns) | Active e-:    0 | Collected(+): 4995 | Lost(-):    0
+  Step 40000/40000 (t = 80.00 ns) | Active e-:    0 | Collected(+): 4995 | Lost(-):    0
+
+Completed 40000 PIC-MCC steps in 208.82 seconds (191.6 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 4995 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 127 electrons
+  Active Electrons In-Flight: 0 electrons
+  Ions Neutralized at (-)   : 7 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 700 / 318 / 96 / 122
+    e- + Ar (El / Exc / Ion)       : 123 / 0 / 0
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 3 / 2 / 7
+    Charge Exch (K+K / Ar+Ar / Ar+K): 5 / 0 / 0
+    e- + e- Coulomb Scattering     : 235
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.2375e+18 |    100.0000% |     39.7227%
+  K+              |     1.2788e+12 |      0.0000% |      0.0000%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2500e+19 |    100.0000% |     60.2773%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_171801_1064nm_673K_80ns
+main_sim
+Laser Config: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 2.18e+15 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 40000 PIC-MCC steps (80.0 ns) with 355 nm laser...
+  Step 1000/40000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/40000 (t =  4.00 ns) | Active e-: 2002 | Collected(+):    0 | Lost(-):    0
+  Step 3000/40000 (t =  6.00 ns) | Active e-: 3004 | Collected(+):    1 | Lost(-):    0
+  Step 4000/40000 (t =  8.00 ns) | Active e-: 3993 | Collected(+):   14 | Lost(-):    0
+  Step 5000/40000 (t = 10.00 ns) | Active e-: 4982 | Collected(+):   30 | Lost(-):    0
+  Step 6000/40000 (t = 12.00 ns) | Active e-: 4980 | Collected(+):   36 | Lost(-):    0
+  Step 7000/40000 (t = 14.00 ns) | Active e-: 4981 | Collected(+):   38 | Lost(-):    0
+  Step 8000/40000 (t = 16.00 ns) | Active e-: 4979 | Collected(+):   46 | Lost(-):    0
+  Step 9000/40000 (t = 18.00 ns) | Active e-: 4975 | Collected(+):   50 | Lost(-):    0
+  Step 10000/40000 (t = 20.00 ns) | Active e-: 4974 | Collected(+):   54 | Lost(-):    0
+  Step 11000/40000 (t = 22.00 ns) | Active e-: 4971 | Collected(+):   59 | Lost(-):    0
+  Step 12000/40000 (t = 24.00 ns) | Active e-: 4973 | Collected(+):   61 | Lost(-):    0
+  Step 13000/40000 (t = 26.00 ns) | Active e-: 4975 | Collected(+):   64 | Lost(-):    0
+  Step 14000/40000 (t = 28.00 ns) | Active e-: 4976 | Collected(+):   68 | Lost(-):    0
+  Step 15000/40000 (t = 30.00 ns) | Active e-: 4974 | Collected(+):   71 | Lost(-):    0
+  Step 16000/40000 (t = 32.00 ns) | Active e-: 4978 | Collected(+):   73 | Lost(-):    0
+  Step 17000/40000 (t = 34.00 ns) | Active e-: 4979 | Collected(+):   76 | Lost(-):    0
+  Step 18000/40000 (t = 36.00 ns) | Active e-: 4983 | Collected(+):   79 | Lost(-):    0
+  Step 19000/40000 (t = 38.00 ns) | Active e-: 4985 | Collected(+):   80 | Lost(-):    0
+  Step 20000/40000 (t = 40.00 ns) | Active e-: 4983 | Collected(+):   84 | Lost(-):    0
+  Step 21000/40000 (t = 42.00 ns) | Active e-: 4980 | Collected(+):   85 | Lost(-):    0
+  Step 22000/40000 (t = 44.00 ns) | Active e-: 4977 | Collected(+):   88 | Lost(-):    0
+  Step 23000/40000 (t = 46.00 ns) | Active e-: 4980 | Collected(+):   89 | Lost(-):    0
+  Step 24000/40000 (t = 48.00 ns) | Active e-: 4979 | Collected(+):   91 | Lost(-):    0
+  Step 25000/40000 (t = 50.00 ns) | Active e-: 4980 | Collected(+):   92 | Lost(-):    0
+  Step 26000/40000 (t = 52.00 ns) | Active e-: 4983 | Collected(+):   94 | Lost(-):    0
+  Step 27000/40000 (t = 54.00 ns) | Active e-: 4984 | Collected(+):   95 | Lost(-):    0
+  Step 28000/40000 (t = 56.00 ns) | Active e-: 4985 | Collected(+):   95 | Lost(-):    0
+  Step 29000/40000 (t = 58.00 ns) | Active e-: 4989 | Collected(+):   96 | Lost(-):    0
+  Step 30000/40000 (t = 60.00 ns) | Active e-: 4995 | Collected(+):   97 | Lost(-):    0
+  Step 31000/40000 (t = 62.00 ns) | Active e-: 4996 | Collected(+):   99 | Lost(-):    0
+  Step 32000/40000 (t = 64.00 ns) | Active e-: 4995 | Collected(+):  100 | Lost(-):    0
+  Step 33000/40000 (t = 66.00 ns) | Active e-: 4996 | Collected(+):  101 | Lost(-):    0
+  Step 34000/40000 (t = 68.00 ns) | Active e-: 4997 | Collected(+):  101 | Lost(-):    0
+  Step 35000/40000 (t = 70.00 ns) | Active e-: 4999 | Collected(+):  102 | Lost(-):    0
+  Step 36000/40000 (t = 72.00 ns) | Active e-: 4995 | Collected(+):  102 | Lost(-):    0
+  Step 37000/40000 (t = 74.00 ns) | Active e-: 4997 | Collected(+):  102 | Lost(-):    0
+  Step 38000/40000 (t = 76.00 ns) | Active e-: 5002 | Collected(+):  102 | Lost(-):    0
+  Step 39000/40000 (t = 78.00 ns) | Active e-: 5001 | Collected(+):  103 | Lost(-):    0
+  Step 40000/40000 (t = 80.00 ns) | Active e-: 5002 | Collected(+):  103 | Lost(-):    0
+
+Completed 40000 PIC-MCC steps in 259.01 seconds (154.4 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 103 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 58 electrons
+  Active Electrons In-Flight: 5002 electrons
+  Ions Neutralized at (-)   : 13 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 4651 / 808 / 142 / 163
+    e- + Ar (El / Exc / Ion)       : 223 / 0 / 0
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 4 / 2 / 6
+    Charge Exch (K+K / Ar+Ar / Ar+K): 2 / 0 / 0
+    e- + e- Coulomb Scattering     : 41034
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.2083e+18 |     99.9966% |     39.6373%
+  K+              |     2.8120e+14 |      0.0034% |      0.0014%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2500e+19 |    100.0000% |     60.3614%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_172328_355nm_673K_80ns
+main_sim
+Laser Config: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 2.18e+14 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 40000 PIC-MCC steps (80.0 ns) with 355 nm laser...
+  Step 1000/40000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/40000 (t =  4.00 ns) | Active e-: 2002 | Collected(+):    0 | Lost(-):    0
+  Step 3000/40000 (t =  6.00 ns) | Active e-: 3008 | Collected(+):    0 | Lost(-):    0
+  Step 4000/40000 (t =  8.00 ns) | Active e-: 3974 | Collected(+):   36 | Lost(-):    0
+  Step 5000/40000 (t = 10.00 ns) | Active e-: 4869 | Collected(+):  148 | Lost(-):    0
+  Step 6000/40000 (t = 12.00 ns) | Active e-: 4772 | Collected(+):  242 | Lost(-):    0
+  Step 7000/40000 (t = 14.00 ns) | Active e-: 4664 | Collected(+):  343 | Lost(-):    0
+  Step 8000/40000 (t = 16.00 ns) | Active e-: 4595 | Collected(+):  409 | Lost(-):    0
+  Step 9000/40000 (t = 18.00 ns) | Active e-: 4550 | Collected(+):  449 | Lost(-):    0
+  Step 10000/40000 (t = 20.00 ns) | Active e-: 4518 | Collected(+):  476 | Lost(-):    0
+  Step 11000/40000 (t = 22.00 ns) | Active e-: 4485 | Collected(+):  503 | Lost(-):    0
+  Step 12000/40000 (t = 24.00 ns) | Active e-: 4460 | Collected(+):  522 | Lost(-):    0
+  Step 13000/40000 (t = 26.00 ns) | Active e-: 4436 | Collected(+):  542 | Lost(-):    0
+  Step 14000/40000 (t = 28.00 ns) | Active e-: 4418 | Collected(+):  560 | Lost(-):    0
+  Step 15000/40000 (t = 30.00 ns) | Active e-: 4407 | Collected(+):  572 | Lost(-):    0
+  Step 16000/40000 (t = 32.00 ns) | Active e-: 4394 | Collected(+):  588 | Lost(-):    0
+  Step 17000/40000 (t = 34.00 ns) | Active e-: 4387 | Collected(+):  596 | Lost(-):    0
+  Step 18000/40000 (t = 36.00 ns) | Active e-: 4374 | Collected(+):  610 | Lost(-):    0
+  Step 19000/40000 (t = 38.00 ns) | Active e-: 4366 | Collected(+):  617 | Lost(-):    0
+  Step 20000/40000 (t = 40.00 ns) | Active e-: 4360 | Collected(+):  625 | Lost(-):    0
+  Step 21000/40000 (t = 42.00 ns) | Active e-: 4353 | Collected(+):  634 | Lost(-):    0
+  Step 22000/40000 (t = 44.00 ns) | Active e-: 4344 | Collected(+):  645 | Lost(-):    0
+  Step 23000/40000 (t = 46.00 ns) | Active e-: 4339 | Collected(+):  651 | Lost(-):    0
+  Step 24000/40000 (t = 48.00 ns) | Active e-: 4331 | Collected(+):  659 | Lost(-):    0
+  Step 25000/40000 (t = 50.00 ns) | Active e-: 4331 | Collected(+):  661 | Lost(-):    0
+  Step 26000/40000 (t = 52.00 ns) | Active e-: 4328 | Collected(+):  664 | Lost(-):    0
+  Step 27000/40000 (t = 54.00 ns) | Active e-: 4324 | Collected(+):  669 | Lost(-):    0
+  Step 28000/40000 (t = 56.00 ns) | Active e-: 4319 | Collected(+):  673 | Lost(-):    0
+  Step 29000/40000 (t = 58.00 ns) | Active e-: 4316 | Collected(+):  675 | Lost(-):    0
+  Step 30000/40000 (t = 60.00 ns) | Active e-: 4313 | Collected(+):  681 | Lost(-):    0
+  Step 31000/40000 (t = 62.00 ns) | Active e-: 4313 | Collected(+):  683 | Lost(-):    0
+  Step 32000/40000 (t = 64.00 ns) | Active e-: 4312 | Collected(+):  684 | Lost(-):    0
+  Step 33000/40000 (t = 66.00 ns) | Active e-: 4312 | Collected(+):  684 | Lost(-):    0
+  Step 34000/40000 (t = 68.00 ns) | Active e-: 4311 | Collected(+):  686 | Lost(-):    0
+  Step 35000/40000 (t = 70.00 ns) | Active e-: 4312 | Collected(+):  687 | Lost(-):    0
+  Step 36000/40000 (t = 72.00 ns) | Active e-: 4312 | Collected(+):  690 | Lost(-):    0
+  Step 37000/40000 (t = 74.00 ns) | Active e-: 4312 | Collected(+):  692 | Lost(-):    0
+  Step 38000/40000 (t = 76.00 ns) | Active e-: 4309 | Collected(+):  695 | Lost(-):    0
+  Step 39000/40000 (t = 78.00 ns) | Active e-: 4306 | Collected(+):  699 | Lost(-):    0
+  Step 40000/40000 (t = 80.00 ns) | Active e-: 4304 | Collected(+):  701 | Lost(-):    0
+
+Completed 40000 PIC-MCC steps in 257.53 seconds (155.3 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 701 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 67 electrons
+  Active Electrons In-Flight: 4304 electrons
+  Ions Neutralized at (-)   : 11 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 4396 / 774 / 111 / 72
+    e- + Ar (El / Exc / Ion)       : 173 / 1 / 0
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 5 / 0 / 9
+    Charge Exch (K+K / Ar+Ar / Ar+K): 9 / 0 / 0
+    e- + e- Coulomb Scattering     : 3846
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.2825e+18 |     99.9997% |     39.8532%
+  K+              |     2.7636e+13 |      0.0003% |      0.0001%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2500e+19 |    100.0000% |     60.1467%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_172809_355nm_673K_80ns
+main_sim
+Laser Config: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 2.18e+14 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 50000 PIC-MCC steps (100.0 ns) with 355 nm laser...
+  Step 1000/50000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/50000 (t =  4.00 ns) | Active e-: 2001 | Collected(+):    0 | Lost(-):    0
+  Step 3000/50000 (t =  6.00 ns) | Active e-: 3005 | Collected(+):    3 | Lost(-):    0
+  Step 4000/50000 (t =  8.00 ns) | Active e-: 3929 | Collected(+):   83 | Lost(-):    0
+  Step 5000/50000 (t = 10.00 ns) | Active e-: 4790 | Collected(+):  226 | Lost(-):    0
+  Step 6000/50000 (t = 12.00 ns) | Active e-: 4640 | Collected(+):  373 | Lost(-):    0
+  Step 7000/50000 (t = 14.00 ns) | Active e-: 4522 | Collected(+):  483 | Lost(-):    0
+  Step 8000/50000 (t = 16.00 ns) | Active e-: 4435 | Collected(+):  560 | Lost(-):    0
+  Step 9000/50000 (t = 18.00 ns) | Active e-: 4372 | Collected(+):  613 | Lost(-):    0
+  Step 10000/50000 (t = 20.00 ns) | Active e-: 4330 | Collected(+):  651 | Lost(-):    0
+  Step 11000/50000 (t = 22.00 ns) | Active e-: 4296 | Collected(+):  683 | Lost(-):    0
+  Step 12000/50000 (t = 24.00 ns) | Active e-: 4266 | Collected(+):  712 | Lost(-):    0
+  Step 13000/50000 (t = 26.00 ns) | Active e-: 4253 | Collected(+):  726 | Lost(-):    0
+  Step 14000/50000 (t = 28.00 ns) | Active e-: 4221 | Collected(+):  756 | Lost(-):    0
+  Step 15000/50000 (t = 30.00 ns) | Active e-: 4201 | Collected(+):  776 | Lost(-):    0
+  Step 16000/50000 (t = 32.00 ns) | Active e-: 4179 | Collected(+):  797 | Lost(-):    0
+  Step 17000/50000 (t = 34.00 ns) | Active e-: 4171 | Collected(+):  809 | Lost(-):    0
+  Step 18000/50000 (t = 36.00 ns) | Active e-: 4162 | Collected(+):  821 | Lost(-):    0
+  Step 19000/50000 (t = 38.00 ns) | Active e-: 4149 | Collected(+):  832 | Lost(-):    0
+  Step 20000/50000 (t = 40.00 ns) | Active e-: 4141 | Collected(+):  839 | Lost(-):    0
+  Step 21000/50000 (t = 42.00 ns) | Active e-: 4140 | Collected(+):  845 | Lost(-):    0
+  Step 22000/50000 (t = 44.00 ns) | Active e-: 4136 | Collected(+):  852 | Lost(-):    0
+  Step 23000/50000 (t = 46.00 ns) | Active e-: 4138 | Collected(+):  856 | Lost(-):    0
+  Step 24000/50000 (t = 48.00 ns) | Active e-: 4133 | Collected(+):  860 | Lost(-):    0
+  Step 25000/50000 (t = 50.00 ns) | Active e-: 4132 | Collected(+):  862 | Lost(-):    0
+  Step 26000/50000 (t = 52.00 ns) | Active e-: 4132 | Collected(+):  865 | Lost(-):    0
+  Step 27000/50000 (t = 54.00 ns) | Active e-: 4128 | Collected(+):  871 | Lost(-):    0
+  Step 28000/50000 (t = 56.00 ns) | Active e-: 4123 | Collected(+):  876 | Lost(-):    0
+  Step 29000/50000 (t = 58.00 ns) | Active e-: 4124 | Collected(+):  878 | Lost(-):    0
+  Step 30000/50000 (t = 60.00 ns) | Active e-: 4123 | Collected(+):  880 | Lost(-):    0
+  Step 31000/50000 (t = 62.00 ns) | Active e-: 4120 | Collected(+):  886 | Lost(-):    0
+  Step 32000/50000 (t = 64.00 ns) | Active e-: 4117 | Collected(+):  889 | Lost(-):    0
+  Step 33000/50000 (t = 66.00 ns) | Active e-: 4118 | Collected(+):  890 | Lost(-):    0
+  Step 34000/50000 (t = 68.00 ns) | Active e-: 4117 | Collected(+):  892 | Lost(-):    0
+  Step 35000/50000 (t = 70.00 ns) | Active e-: 4118 | Collected(+):  895 | Lost(-):    0
+  Step 36000/50000 (t = 72.00 ns) | Active e-: 4115 | Collected(+):  899 | Lost(-):    0
+  Step 37000/50000 (t = 74.00 ns) | Active e-: 4115 | Collected(+):  899 | Lost(-):    0
+  Step 38000/50000 (t = 76.00 ns) | Active e-: 4115 | Collected(+):  900 | Lost(-):    0
+  Step 39000/50000 (t = 78.00 ns) | Active e-: 4116 | Collected(+):  900 | Lost(-):    0
+  Step 40000/50000 (t = 80.00 ns) | Active e-: 4115 | Collected(+):  904 | Lost(-):    0
+  Step 41000/50000 (t = 82.00 ns) | Active e-: 4117 | Collected(+):  905 | Lost(-):    0
+  Step 42000/50000 (t = 84.00 ns) | Active e-: 4117 | Collected(+):  906 | Lost(-):    0
+  Step 43000/50000 (t = 86.00 ns) | Active e-: 4116 | Collected(+):  908 | Lost(-):    0
+  Step 44000/50000 (t = 88.00 ns) | Active e-: 4115 | Collected(+):  909 | Lost(-):    0
+  Step 45000/50000 (t = 90.00 ns) | Active e-: 4112 | Collected(+):  912 | Lost(-):    0
+  Step 46000/50000 (t = 92.00 ns) | Active e-: 4110 | Collected(+):  914 | Lost(-):    0
+  Step 47000/50000 (t = 94.00 ns) | Active e-: 4114 | Collected(+):  914 | Lost(-):    0
+  Step 48000/50000 (t = 96.00 ns) | Active e-: 4112 | Collected(+):  915 | Lost(-):    0
+  Step 49000/50000 (t = 98.00 ns) | Active e-: 4109 | Collected(+):  919 | Lost(-):    0
+  Step 50000/50000 (t = 100.00 ns) | Active e-: 4109 | Collected(+):  921 | Lost(-):    0
+
+Completed 50000 PIC-MCC steps in 313.70 seconds (159.4 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 921 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 82 electrons
+  Active Electrons In-Flight: 4109 electrons
+  Ions Neutralized at (-)   : 6 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 5127 / 956 / 160 / 112
+    e- + Ar (El / Exc / Ion)       : 232 / 1 / 0
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 7 / 3 / 12
+    Charge Exch (K+K / Ar+Ar / Ar+K): 6 / 0 / 0
+    e- + e- Coulomb Scattering     : 4256
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 100.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.2450e+18 |     99.9997% |     39.7445%
+  K+              |     2.7882e+13 |      0.0003% |      0.0001%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2500e+19 |    100.0000% |     60.2554%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_173435_355nm_673K_100ns
+main_sim
+Laser Config: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 1.09e+15 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 50000 PIC-MCC steps (100.0 ns) with 355 nm laser...
+  Step 1000/50000 (t =  2.00 ns) | Active e-: 1000 | Collected(+):    0 | Lost(-):    0
+  Step 2000/50000 (t =  4.00 ns) | Active e-: 2003 | Collected(+):    0 | Lost(-):    0
+  Step 3000/50000 (t =  6.00 ns) | Active e-: 2998 | Collected(+):    6 | Lost(-):    0
+  Step 4000/50000 (t =  8.00 ns) | Active e-: 3964 | Collected(+):   41 | Lost(-):    0
+  Step 5000/50000 (t = 10.00 ns) | Active e-: 4935 | Collected(+):   70 | Lost(-):    0
+  Step 6000/50000 (t = 12.00 ns) | Active e-: 4910 | Collected(+):   90 | Lost(-):    0
+  Step 7000/50000 (t = 14.00 ns) | Active e-: 4898 | Collected(+):  103 | Lost(-):    0
+  Step 8000/50000 (t = 16.00 ns) | Active e-: 4887 | Collected(+):  114 | Lost(-):    0
+  Step 9000/50000 (t = 18.00 ns) | Active e-: 4876 | Collected(+):  127 | Lost(-):    0
+  Step 10000/50000 (t = 20.00 ns) | Active e-: 4868 | Collected(+):  135 | Lost(-):    0
+  Step 11000/50000 (t = 22.00 ns) | Active e-: 4863 | Collected(+):  144 | Lost(-):    0
+  Step 12000/50000 (t = 24.00 ns) | Active e-: 4859 | Collected(+):  152 | Lost(-):    0
+  Step 13000/50000 (t = 26.00 ns) | Active e-: 4858 | Collected(+):  158 | Lost(-):    0
+  Step 14000/50000 (t = 28.00 ns) | Active e-: 4852 | Collected(+):  165 | Lost(-):    0
+  Step 15000/50000 (t = 30.00 ns) | Active e-: 4846 | Collected(+):  172 | Lost(-):    0
+  Step 16000/50000 (t = 32.00 ns) | Active e-: 4845 | Collected(+):  176 | Lost(-):    0
+  Step 17000/50000 (t = 34.00 ns) | Active e-: 4843 | Collected(+):  180 | Lost(-):    0
+  Step 18000/50000 (t = 36.00 ns) | Active e-: 4838 | Collected(+):  186 | Lost(-):    0
+  Step 19000/50000 (t = 38.00 ns) | Active e-: 4838 | Collected(+):  190 | Lost(-):    0
+  Step 20000/50000 (t = 40.00 ns) | Active e-: 4836 | Collected(+):  194 | Lost(-):    0
+  Step 21000/50000 (t = 42.00 ns) | Active e-: 4843 | Collected(+):  195 | Lost(-):    0
+  Step 22000/50000 (t = 44.00 ns) | Active e-: 4849 | Collected(+):  196 | Lost(-):    0
+  Step 23000/50000 (t = 46.00 ns) | Active e-: 4850 | Collected(+):  198 | Lost(-):    0
+  Step 24000/50000 (t = 48.00 ns) | Active e-: 4854 | Collected(+):  198 | Lost(-):    0
+  Step 25000/50000 (t = 50.00 ns) | Active e-: 4854 | Collected(+):  202 | Lost(-):    0
+  Step 26000/50000 (t = 52.00 ns) | Active e-: 4853 | Collected(+):  205 | Lost(-):    0
+  Step 27000/50000 (t = 54.00 ns) | Active e-: 4853 | Collected(+):  206 | Lost(-):    0
+  Step 28000/50000 (t = 56.00 ns) | Active e-: 4851 | Collected(+):  210 | Lost(-):    0
+  Step 29000/50000 (t = 58.00 ns) | Active e-: 4850 | Collected(+):  213 | Lost(-):    0
+  Step 30000/50000 (t = 60.00 ns) | Active e-: 4850 | Collected(+):  214 | Lost(-):    0
+  Step 31000/50000 (t = 62.00 ns) | Active e-: 4849 | Collected(+):  214 | Lost(-):    0
+  Step 32000/50000 (t = 64.00 ns) | Active e-: 4853 | Collected(+):  214 | Lost(-):    0
+  Step 33000/50000 (t = 66.00 ns) | Active e-: 4856 | Collected(+):  214 | Lost(-):    0
+  Step 34000/50000 (t = 68.00 ns) | Active e-: 4855 | Collected(+):  219 | Lost(-):    0
+  Step 35000/50000 (t = 70.00 ns) | Active e-: 4850 | Collected(+):  223 | Lost(-):    0
+  Step 36000/50000 (t = 72.00 ns) | Active e-: 4854 | Collected(+):  223 | Lost(-):    0
+  Step 37000/50000 (t = 74.00 ns) | Active e-: 4857 | Collected(+):  223 | Lost(-):    0
+  Step 38000/50000 (t = 76.00 ns) | Active e-: 4859 | Collected(+):  223 | Lost(-):    0
+  Step 39000/50000 (t = 78.00 ns) | Active e-: 4859 | Collected(+):  224 | Lost(-):    0
+  Step 40000/50000 (t = 80.00 ns) | Active e-: 4864 | Collected(+):  224 | Lost(-):    0
+  Step 41000/50000 (t = 82.00 ns) | Active e-: 4866 | Collected(+):  224 | Lost(-):    0
+  Step 42000/50000 (t = 84.00 ns) | Active e-: 4862 | Collected(+):  226 | Lost(-):    0
+  Step 43000/50000 (t = 86.00 ns) | Active e-: 4864 | Collected(+):  227 | Lost(-):    0
+  Step 44000/50000 (t = 88.00 ns) | Active e-: 4865 | Collected(+):  227 | Lost(-):    0
+  Step 45000/50000 (t = 90.00 ns) | Active e-: 4866 | Collected(+):  228 | Lost(-):    0
+  Step 46000/50000 (t = 92.00 ns) | Active e-: 4866 | Collected(+):  228 | Lost(-):    0
+  Step 47000/50000 (t = 94.00 ns) | Active e-: 4871 | Collected(+):  228 | Lost(-):    0
+  Step 48000/50000 (t = 96.00 ns) | Active e-: 4872 | Collected(+):  229 | Lost(-):    0
+  Step 49000/50000 (t = 98.00 ns) | Active e-: 4874 | Collected(+):  229 | Lost(-):    0
+  Step 50000/50000 (t = 100.00 ns) | Active e-: 4877 | Collected(+):  230 | Lost(-):    0
+
+Completed 50000 PIC-MCC steps in 320.16 seconds (156.2 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 230 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 41 electrons
+  Active Electrons In-Flight: 4877 electrons
+  Ions Neutralized at (-)   : 4 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 5939 / 923 / 162 / 148
+    e- + Ar (El / Exc / Ion)       : 271 / 0 / 0
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 4 / 10 / 15
+    Charge Exch (K+K / Ar+Ar / Ar+K): 14 / 0 / 0
+    e- + e- Coulomb Scattering     : 28196
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 100.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.2133e+18 |     99.9983% |     39.6521%
+  K+              |     1.4044e+14 |      0.0017% |      0.0007%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2500e+19 |    100.0000% |     60.3472%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_174204_355nm_673K_100ns
+main_sim
+Laser Config: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 1.09e+15 m^-3
+Assembling and factorizing 13041 x 13041 Poisson matrix...
+Running 50000 PIC-MCC steps (100.0 ns) with 355 nm laser...
+  Step 1000/50000 (t =  2.00 ns) | Active e-: 1003 | Collected(+):    0 | Lost(-):    0
+  Step 2000/50000 (t =  4.00 ns) | Active e-: 1939 | Collected(+):   73 | Lost(-):    0
+  Step 3000/50000 (t =  6.00 ns) | Active e-: 2608 | Collected(+):  409 | Lost(-):    0
+  Step 4000/50000 (t =  8.00 ns) | Active e-: 3373 | Collected(+):  638 | Lost(-):    0
+  Step 5000/50000 (t = 10.00 ns) | Active e-: 4258 | Collected(+):  754 | Lost(-):    0
+  Step 6000/50000 (t = 12.00 ns) | Active e-: 4185 | Collected(+):  831 | Lost(-):    0
+  Step 7000/50000 (t = 14.00 ns) | Active e-: 4118 | Collected(+):  905 | Lost(-):    0
+  Step 8000/50000 (t = 16.00 ns) | Active e-: 4078 | Collected(+):  951 | Lost(-):    0
+  Step 9000/50000 (t = 18.00 ns) | Active e-: 4057 | Collected(+):  975 | Lost(-):    0
+  Step 10000/50000 (t = 20.00 ns) | Active e-: 4049 | Collected(+):  991 | Lost(-):    0
+  Step 11000/50000 (t = 22.00 ns) | Active e-: 4048 | Collected(+):  998 | Lost(-):    0
+  Step 12000/50000 (t = 24.00 ns) | Active e-: 4053 | Collected(+): 1004 | Lost(-):    0
+  Step 13000/50000 (t = 26.00 ns) | Active e-: 4056 | Collected(+): 1007 | Lost(-):    0
+  Step 14000/50000 (t = 28.00 ns) | Active e-: 4058 | Collected(+): 1011 | Lost(-):    0
+  Step 15000/50000 (t = 30.00 ns) | Active e-: 4063 | Collected(+): 1014 | Lost(-):    0
+  Step 16000/50000 (t = 32.00 ns) | Active e-: 4066 | Collected(+): 1020 | Lost(-):    0
+  Step 17000/50000 (t = 34.00 ns) | Active e-: 4066 | Collected(+): 1026 | Lost(-):    0
+  Step 18000/50000 (t = 36.00 ns) | Active e-: 4080 | Collected(+): 1027 | Lost(-):    0
+  Step 19000/50000 (t = 38.00 ns) | Active e-: 4081 | Collected(+): 1033 | Lost(-):    0
+  Step 20000/50000 (t = 40.00 ns) | Active e-: 4089 | Collected(+): 1034 | Lost(-):    0
+  Step 21000/50000 (t = 42.00 ns) | Active e-: 4096 | Collected(+): 1037 | Lost(-):    0
+  Step 22000/50000 (t = 44.00 ns) | Active e-: 4092 | Collected(+): 1047 | Lost(-):    0
+  Step 23000/50000 (t = 46.00 ns) | Active e-: 4094 | Collected(+): 1050 | Lost(-):    0
+  Step 24000/50000 (t = 48.00 ns) | Active e-: 4100 | Collected(+): 1053 | Lost(-):    0
+  Step 25000/50000 (t = 50.00 ns) | Active e-: 4100 | Collected(+): 1061 | Lost(-):    0
+  Step 26000/50000 (t = 52.00 ns) | Active e-: 4104 | Collected(+): 1061 | Lost(-):    0
+  Step 27000/50000 (t = 54.00 ns) | Active e-: 4109 | Collected(+): 1065 | Lost(-):    0
+  Step 28000/50000 (t = 56.00 ns) | Active e-: 4115 | Collected(+): 1068 | Lost(-):    0
+  Step 29000/50000 (t = 58.00 ns) | Active e-: 4118 | Collected(+): 1070 | Lost(-):    0
+  Step 30000/50000 (t = 60.00 ns) | Active e-: 4120 | Collected(+): 1073 | Lost(-):    0
+  Step 31000/50000 (t = 62.00 ns) | Active e-: 4125 | Collected(+): 1075 | Lost(-):    0
+  Step 32000/50000 (t = 64.00 ns) | Active e-: 4127 | Collected(+): 1078 | Lost(-):    0
+  Step 33000/50000 (t = 66.00 ns) | Active e-: 4137 | Collected(+): 1080 | Lost(-):    0
+  Step 34000/50000 (t = 68.00 ns) | Active e-: 4141 | Collected(+): 1081 | Lost(-):    0
+  Step 35000/50000 (t = 70.00 ns) | Active e-: 4143 | Collected(+): 1085 | Lost(-):    0
+  Step 36000/50000 (t = 72.00 ns) | Active e-: 4151 | Collected(+): 1087 | Lost(-):    0
+  Step 37000/50000 (t = 74.00 ns) | Active e-: 4154 | Collected(+): 1089 | Lost(-):    0
+  Step 38000/50000 (t = 76.00 ns) | Active e-: 4158 | Collected(+): 1094 | Lost(-):    0
+  Step 39000/50000 (t = 78.00 ns) | Active e-: 4158 | Collected(+): 1098 | Lost(-):    0
+  Step 40000/50000 (t = 80.00 ns) | Active e-: 4158 | Collected(+): 1105 | Lost(-):    0
+  Step 41000/50000 (t = 82.00 ns) | Active e-: 4166 | Collected(+): 1106 | Lost(-):    0
+  Step 42000/50000 (t = 84.00 ns) | Active e-: 4167 | Collected(+): 1109 | Lost(-):    0
+  Step 43000/50000 (t = 86.00 ns) | Active e-: 4176 | Collected(+): 1111 | Lost(-):    0
+  Step 44000/50000 (t = 88.00 ns) | Active e-: 4179 | Collected(+): 1114 | Lost(-):    0
+  Step 45000/50000 (t = 90.00 ns) | Active e-: 4183 | Collected(+): 1116 | Lost(-):    0
+  Step 46000/50000 (t = 92.00 ns) | Active e-: 4179 | Collected(+): 1120 | Lost(-):    0
+  Step 47000/50000 (t = 94.00 ns) | Active e-: 4176 | Collected(+): 1125 | Lost(-):    0
+  Step 48000/50000 (t = 96.00 ns) | Active e-: 4177 | Collected(+): 1127 | Lost(-):    0
+  Step 49000/50000 (t = 98.00 ns) | Active e-: 4181 | Collected(+): 1129 | Lost(-):    0
+  Step 50000/50000 (t = 100.00 ns) | Active e-: 4183 | Collected(+): 1132 | Lost(-):    0
+
+Completed 50000 PIC-MCC steps in 315.85 seconds (158.3 steps/sec)!
+
+===========================================================================
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+===========================================================================
+  Electrode (+) Collection  : 1132 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 45 electrons
+  Active Electrons In-Flight: 4183 electrons
+  Ions Neutralized at (-)   : 32 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 4469 / 1224 / 331 / 358
+    e- + Ar (El / Exc / Ion)       : 399 / 6 / 2
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 4 / 2 / 11
+    Charge Exch (K+K / Ar+Ar / Ar+K): 11 / 0 / 0
+    e- + e- Coulomb Scattering     : 13826
+===========================================================================
+
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 100.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.0617e+18 |     99.9982% |     39.2102%
+  K+              |     1.4541e+14 |      0.0018% |      0.0007%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2498e+19 |    100.0000% |     60.7891%
+  Ar+             |     5.4604e+10 |      0.0000% |      0.0000%
+===========================================================================
+
+
+All results saved to:
+  C:\Users\joelb\OneDrive\Desktop\MATLAB\Main_Laser_Sim\Sim_Results\Run_2026-12-10_174922_355nm_673K_100ns

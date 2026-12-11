@@ -1,11 +1,11 @@
 %% main_sim.m
 % Full 2.5D Self-Consistent PIC-MCC Solver for K / Ar Plasma Mixtures
 % Couples:
-%   1. Li Lin's build_poisson_A_BC.m (Sparse 2D Poisson Solver on Sizable Mesh)
+%   1. build_poisson_A_BC.m (Sparse 2D Poisson Solver on Sizable Mesh)
 %   2. Bilinear Cloud-in-Cell (CIC) Scatter/Gather & 3D Boris Pusher (step_pic_push.m)
 %   3. Multi-Harmonic Nd:YAG Photoionization (1064 / 532 / 355 nm) + Lennon et al. MCC
 %   4. Heavy-Particle Elastic & Charge Exchange/Transfer (step_heavy_mcc.m)
-%   5. Takizuka-Abe e- + e- Coulomb Thermalization (step_coulomb_mcc.m)
+%   5. e- + e- Coulomb Thermalization (step_coulomb_mcc.m)
 
 clear; clc; close all;
 rng('shuffle');
@@ -17,77 +17,8 @@ if ~isempty(scriptDir)
     addpath(scriptDir);
 end
 
-%% 1. Physical Constants & User Simulation Parameters
-phys.q_e = 1.60217663e-19;      % Elementary charge [C]
-phys.m_e = 9.10938370e-31;      % Mass of an electron [kg]
-phys.amu = 1.66053907e-27;      % Atomic mass unit [kg]
-phys.m_K = 39.0983 * phys.amu;  % Mass of a Potassium atom [kg]
-phys.m_Ar = 39.9480 * phys.amu; % Mass of an Argon atom [kg]
-phys.k_B = 1.380649e-23;        % Boltzmann constant [J/K]
-phys.eps_0 = 8.85418781e-12;    % Vacuum electric permittivity [F/m]
-phys.mu_0 = 4 * pi * 1e-7;      % Vacuum magnetic permeability [H/m]
-
-% Mixture & Gas Parameters
-cfg.x_K = 0.50;             % Potassium fraction (0 <= x_K <= 1)
-cfg.x_Ar = 1.0 - cfg.x_K;   % Argon fraction
-cfg.T_gas = 438.0;          % Gas temperature [K] (~165 C)
-cfg.n_total_init = 2.5e19;  % Total neutral gas background density [m^-3]
-cfg.n_K_init = cfg.x_K  * cfg.n_total_init;
-cfg.n_Ar_init = cfg.x_Ar * cfg.n_total_init;
-
-% =========================================================================
-%  LASER WAVELENGTH SELECTOR (CHANGE ONLY THIS VARIABLE)
-%  Allowed inputs: 1064 | 532 | 355   (Units: nm)
-%    1064 -> 2500 mJ/pulse (2.50 J), h*nu = 1.165 eV (4-photon MPI, E_e0 = 0.32 eV)
-%    532  -> 1400 mJ/pulse (1.40 J), h*nu = 2.331 eV (2-photon MPI, E_e0 = 0.32 eV)
-%    355  ->  750 mJ/pulse (0.75 J), h*nu = 3.492 eV (2-photon MPI, E_e0 = 2.64 eV)
-% =========================================================================
-cfg.laser_lambda_nm = 355;    % <--- ALLOWED INPUTS: 1064, 532, 355
-
-cfg.tau_laser = 10.0e-9;      % 10 ns pulse duration
-cfg.d_beam = 0.010;           % 10 mm beam diameter
-cfg.y_beam_center = 0.020;    % Midline (y = 20 mm)
-cfg.n_passes = 10;            % Number of multi-pass cavity reflections
-
-% Automatically configure pulse energy, multiphoton order, and photoelectron energy
-cfg = configure_laser_specs(cfg, phys);
-
-% Sizable 2D Chamber Mesh (80 mm x 40 mm, h = 0.5 mm -> 13,041 nodes)
-cfg.Lx = 0.08;
-cfg.Ly = 0.04;
-cfg.Nx = 161;
-cfg.Ny = 81;
-cfg.h = cfg.Lx / (cfg.Nx - 1);   % Uniform square cell h = 0.5 mm
-cfg.x = linspace(0, cfg.Lx, cfg.Nx);
-cfg.y = linspace(0, cfg.Ly, cfg.Ny);
-[grid.X, grid.Y] = meshgrid(cfg.x, cfg.y);
-
-% Electrode Bias & External Magnet
-cfg.V_neg = -30.0;                % Cathode (-) bias [V]
-cfg.V_pos = 15.0;                 % Grounded collector (+) [V]
-cfg.M_dipole = 0.025;             % External magnet dipole moment [A*m^2]
-cfg.x_mag = cfg.Lx / 2;           % Centered at x = 40 mm
-cfg.y_mag = -0.010;               % 10 mm standoff below bottom wall
-
-% Macroparticle & Realistic Plasma Weighting
-cfg.N_macro_tot = 30000;          % Heavy-particle macroparticles
-cfg.N_macro_K = round(cfg.x_K * cfg.N_macro_tot);
-cfg.N_macro_Ar = cfg.N_macro_tot - cfg.N_macro_K;
-
-cfg.N_laser_pairs = 5000;            % Target macroparticle pairs spawned over 10 ns
-beam_vol = 0.040 * cfg.d_beam * 1.0; % 40 mm x 10 mm x 1 m
-cfg.plasma_weight = (cfg.n_plasma_ref * beam_vol) / cfg.N_laser_pairs;
-cfg.n_e_beam = cfg.n_plasma_ref;
-
-% Timing Controls
-cfg.dt = 2.0e-12;           % Time between step [ps]
-cfg.t_total = 35.0e-9;      % Total sim time [ns]
-cfg.n_steps = round(cfg.t_total / cfg.dt);
-cfg.laser_steps = round(cfg.tau_laser / cfg.dt);
-cfg.pairs_per_step = cfg.N_laser_pairs / cfg.laser_steps;
-
-fprintf('Laser Config: %d nm | %.2f J/pulse | %d-photon MPI | E_e0 = %.2f eV | n_plasma = %.2e m^-3\n', ...
-    cfg.laser_lambda_nm, cfg.E_pulse_J, cfg.n_photons_mpi, cfg.E_photo_eV, cfg.n_plasma_ref);
+%% 1. Load Physical Constants & User Simulation Parameters
+[phys, cfg, grid] = sim_config();
 
 %% 2. Assemble & Pre-Factorize Sparse Poisson Matrix via build_poisson_A_BC
 BC = zeros(cfg.Ny, cfg.Nx);
@@ -234,43 +165,7 @@ elapsed = toc;
 fprintf('\nCompleted %d PIC-MCC steps in %.2f seconds (%.1f steps/sec)!\n', ...
     cfg.n_steps, elapsed, cfg.n_steps / elapsed);
 
-%% 5. Print Summary & Plot 2D Potential + Species Evolution
+%% 5. Print Summary, Plot 2D Potential & Save Run Folder
 plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, grid, state);
-
-%% ========================================================================
-%  LOCAL HELPER: MULTI-HARMONIC LASER PARAMETER CALCULATOR
-% =========================================================================
-function cfg = configure_laser_specs(cfg, phys)
-    E_ion_K = 4.3407; % Potassium 4s first ionization energy [eV]
-    
-    switch cfg.laser_lambda_nm
-        case 1064
-            cfg.E_pulse_J = 2.500;  % 2500 mJ/pulse (1064 nm fundamental)
-            sigma_N = 1.0e-114;     % 4-photon generalized cross section [cm^8 s^3]
-        case 532
-            cfg.E_pulse_J = 1.400;  % 1400 mJ/pulse (532 nm 2nd harmonic)
-            sigma_N = 2.5e-49;      % 2-photon generalized cross section [cm^4 s]
-        case 355
-            cfg.E_pulse_J = 0.750;  % 750 mJ/pulse (355 nm 3rd harmonic)
-            sigma_N = 6.0e-50;      % 2-photon generalized cross section [cm^4 s]
-        otherwise
-            error('Invalid cfg.laser_lambda_nm = %g. Allowed inputs: 1064, 532, 355.', cfg.laser_lambda_nm);
-    end
-    
-    % Photon energy h*nu [eV] and minimum photon order N needed to exceed 4.3407 eV
-    cfg.h_nu_eV = 1239.84193 / cfg.laser_lambda_nm;
-    cfg.n_photons_mpi = ceil(E_ion_K / cfg.h_nu_eV);
-    cfg.E_photo_eV = max(0.05, cfg.n_photons_mpi * cfg.h_nu_eV - E_ion_K);
-    
-    % Photon flux F [photons / (cm^2 * s)] across 10 mm beam
-    A_beam_cm2 = pi * (cfg.d_beam * 100 / 2)^2;
-    E_photon_J = cfg.h_nu_eV * phys.q_e;
-    Flux_cm2_s = (cfg.E_pulse_J / E_photon_J) / (A_beam_cm2 * cfg.tau_laser);
-    
-    % Multi-photon ionization fraction across pulse: f_ion = 1 - exp(-n_passes * sigma_N * F^N * tau)
-    W_rate = sigma_N * (Flux_cm2_s ^ cfg.n_photons_mpi);
-    f_ion = 1.0 - exp(-cfg.n_passes * W_rate * cfg.tau_laser);
-    
-    % Clamp physical plasma density between 1e13 and 0.5*n_K_init so PIC weights remain well-scaled
-    cfg.n_plasma_ref = min(max(cfg.n_K_init * f_ion, 1.0e13), 0.5 * cfg.n_K_init);
-end
+% comment out line below to stop saving sim to personal computer
+save_sim_results(scriptDir, cfg, phys, stats, conc_K_hist, conc_Ar_hist, elec_hist, state, elapsed);
