@@ -1,0 +1,32 @@
+===========================================================================
+  SIMULATION CONFIGURATION & SUMMARY
+===========================================================================
+  Laser: 1064 nm | 2.50 J/pulse | 4-photon MPI | E_e0 = 0.32 eV | n_plasma = 1.00e+13 m^-3
+  Gas Temp: 673.15 K (400.0 C) | x_K: 0.50 | dt: 2.0e-12 s | t_total: 80.0 ns | Elapsed: 212.34 s
+  Bias & Magnet: V_neg = -30.0 V | V_pos = 15.0 V | M_dipole = 0.0250 A*m^2 | n_passes = 10
+---------------------------------------------------------------------------
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+---------------------------------------------------------------------------
+  Electrode (+) Collection  : 5009 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 110 electrons
+  Active Electrons In-Flight: 0 electrons
+  Ions Neutralized at (-)   : 10 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 653 / 321 / 78 / 119
+    e- + Ar (El / Exc / Ion)       : 112 / 2 / 0
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 4 / 6 / 6
+    Charge Exch (K+K / Ar+Ar / Ar+K): 9 / 0 / 0
+    e- + e- Coulomb Scattering     : 261
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.2425e+18 |    100.0000% |     39.7373%
+  K+              |     1.2772e+12 |      0.0000% |      0.0000%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2500e+19 |    100.0000% |     60.2627%
+===========================================================================

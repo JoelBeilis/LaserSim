@@ -1,0 +1,33 @@
+===========================================================================
+  SIMULATION CONFIGURATION & SUMMARY
+===========================================================================
+  Laser: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 6.55e+14 m^-3
+  Gas Temp: 673.15 K (400.0 C) | x_K: 0.50 | dt: 2.0e-12 s | t_total: 80.0 ns | Elapsed: 269.79 s
+  Bias & Magnet: V_neg = -30.0 V | V_pos = 50.0 V | M_dipole = 0.0125 A*m^2 | n_passes = 3
+---------------------------------------------------------------------------
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+---------------------------------------------------------------------------
+  Electrode (+) Collection  : 439 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 46 electrons
+  Active Electrons In-Flight: 4622 electrons
+  Ions Neutralized at (-)   : 5 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 4474 / 760 / 146 / 106
+    e- + Ar (El / Exc / Ion)       : 183 / 0 / 1
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 3 / 1 / 8
+    Charge Exch (K+K / Ar+Ar / Ar+K): 3 / 0 / 0
+    e- + e- Coulomb Scattering     : 11719
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.2492e+18 |     99.9990% |     39.7581%
+  K+              |     8.3563e+13 |      0.0010% |      0.0004%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2499e+19 |    100.0000% |     60.2415%
+  Ar+             |     1.6382e+10 |      0.0000% |      0.0000%
+===========================================================================

@@ -73,14 +73,21 @@ state.e_vel = zeros(0, 3);
 v0_photo = sqrt(2 * (cfg.E_photo_eV * phys.q_e) / phys.m_e);
 
 stats = struct('eK_elastic', 0, 'eK_exc_4p', 0, 'eK_exc_high', 0, 'eK_ionization', 0, ...
-               'eAr_elastic', 0, 'eAr_excitation', 0, 'eAr_ionization', 0, ...
-               'KK_elastic', 0, 'ArAr_elastic', 0, 'KAr_elastic', 0, ...
-               'Ion_K_CX', 0, 'Ion_Ar_CX', 0, 'Ion_ArK_CT', 0, 'ee_Coulomb', 0, ...
-               'collected_pos', 0, 'lost_neg', 0, 'lost_wall', 0, 'ions_neutralized', 0);
+    'eAr_elastic', 0, 'eAr_excitation', 0, 'eAr_ionization', 0, ...
+    'KK_elastic', 0, 'ArAr_elastic', 0, 'KAr_elastic', 0, ...
+    'Ion_K_CX', 0, 'Ion_Ar_CX', 0, 'Ion_ArK_CT', 0, 'ee_Coulomb', 0, ...
+    'collected_pos', 0, 'lost_neg', 0, 'lost_wall', 0, 'ions_neutralized', 0, ...
+    'I_e_pos', 0, 'I_e_neg', 0, 'I_ion_pos', 0, 'I_ion_neg', 0);
 
 conc_K_hist = zeros(cfg.n_steps, 20);
 conc_Ar_hist = zeros(cfg.n_steps, 19);
 elec_hist = zeros(cfg.n_steps, 1);
+% Pre-allocate time-resolved current histories [A]
+I_e_pos_hist   = zeros(cfg.n_steps, 1);
+I_e_neg_hist   = zeros(cfg.n_steps, 1);
+I_ion_pos_hist = zeros(cfg.n_steps, 1);
+I_ion_neg_hist = zeros(cfg.n_steps, 1);
+
 
 %% 4. Main Self-Consistent 2.5D PIC-MCC Loop
 fprintf('Running %d PIC-MCC steps (%.1f ns) with %d nm laser...\n', ...
@@ -132,6 +139,12 @@ for step = 1:cfg.n_steps
 
     % Step 1: Scatter Charge -> Solve Poisson -> Gather E,B -> 3D Boris Push
     [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys);
+
+    % Record time-resolved currents [A]
+    I_e_pos_hist(step)   = stats.I_e_pos;
+    I_e_neg_hist(step)   = stats.I_e_neg;
+    I_ion_pos_hist(step) = stats.I_ion_pos;
+    I_ion_neg_hist(step) = stats.I_ion_neg;
     
     % Step 2: Electron-Neutral & Electron-Ion Collisions
     [state, stats] = step_electron_mcc(state, stats, atomic, cfg, phys);
@@ -166,6 +179,11 @@ fprintf('\nCompleted %d PIC-MCC steps in %.2f seconds (%.1f steps/sec)!\n', ...
     cfg.n_steps, elapsed, cfg.n_steps / elapsed);
 
 %% 5. Print Summary, Plot 2D Potential & Save Run Folder
-plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, grid, state);
+I_hist.I_e_pos   = I_e_pos_hist;
+I_hist.I_e_neg   = I_e_neg_hist;
+I_hist.I_ion_pos = I_ion_pos_hist;
+I_hist.I_ion_neg = I_ion_neg_hist;
+
+plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, grid, state);
 % comment out line below to stop saving sim to personal computer
-save_sim_results(scriptDir, cfg, phys, stats, conc_K_hist, conc_Ar_hist, elec_hist, state, elapsed);
+save_sim_results(scriptDir, cfg, phys, stats, conc_K_hist, conc_Ar_hist, elec_hist, state, elapsed, I_hist);

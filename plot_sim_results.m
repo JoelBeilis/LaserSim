@@ -1,5 +1,9 @@
-%% PLOT_SIM_RESULTS Prints PIC-MCC metrics, species population table, and 2D field + species plots
-function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, sim_grid, state)
+%% PLOT_SIM_RESULTS Prints PIC-MCC metrics, species population table, and unified 4-panel figure
+function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_grid, state)
+% All plots are placed inside a single Figure 1:
+%   Top row:    [1] 2D Potential/B-Field/e-  [2] Collision Channels  [3] Species Evolution
+%   Bottom row: [4] Smoothed Electrode Current (mA) + Cumulative Charge (pC)
+
     fprintf('\n===========================================================================\n');
     fprintf('  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY\n');
     fprintf('===========================================================================\n');
@@ -26,11 +30,11 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, sim_gri
     K_names  = [{'K (Neutral)', 'K+'}, arrayfun(@(q) sprintf('K^%d+', q), 2:19, 'UniformOutput', false)];
     Ar_names = [{'Ar (Neutral)', 'Ar+'}, arrayfun(@(q) sprintf('Ar^%d+', q), 2:18, 'UniformOutput', false)];
 
-    final_K = conc_K_hist(end, :);
+    final_K  = conc_K_hist(end, :);
     final_Ar = conc_Ar_hist(end, :);
-    tot_K = sum(final_K);
-    tot_Ar = sum(final_Ar);
-    tot_all = tot_K + tot_Ar;
+    tot_K    = sum(final_K);
+    tot_Ar   = sum(final_Ar);
+    tot_all  = tot_K + tot_Ar;
 
     fprintf('\n===========================================================================\n');
     fprintf('  FINAL SPECIES POPULATION BREAKDOWN (t = %.2f ns)\n', cfg.t_total * 1e9);
@@ -38,50 +42,61 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, sim_gri
     fprintf('  %-15s | %14s | %12s | %12s\n', 'Species', 'Density (m^-3)', '% of Element', '% of Total');
     fprintf('---------------------------------------------------------------------------\n');
 
-    % Potassium species (only print states with > 0 population)
     for q = 1:20
         if final_K(q) > 0
-            pct_elem = 100 * final_K(q) / max(tot_K, 1);
-            pct_tot  = 100 * final_K(q) / max(tot_all, 1);
             fprintf('  %-15s | %14.4e | %11.4f%% | %11.4f%%\n', ...
-                K_names{q}, final_K(q), pct_elem, pct_tot);
+                K_names{q}, final_K(q), 100*final_K(q)/max(tot_K,1), 100*final_K(q)/max(tot_all,1));
         end
     end
-
     if tot_K > 0 && tot_Ar > 0
         fprintf('---------------------------------------------------------------------------\n');
     end
-
-    % Argon species (only print states with > 0 population)
     for q = 1:19
         if final_Ar(q) > 0
-            pct_elem = 100 * final_Ar(q) / max(tot_Ar, 1);
-            pct_tot = 100 * final_Ar(q) / max(tot_all, 1);
             fprintf('  %-15s | %14.4e | %11.4f%% | %11.4f%%\n', ...
-                Ar_names{q}, final_Ar(q), pct_elem, pct_tot);
+                Ar_names{q}, final_Ar(q), 100*final_Ar(q)/max(tot_Ar,1), 100*final_Ar(q)/max(tot_all,1));
         end
     end
     fprintf('===========================================================================\n\n');
 
-    %% 3-Panel Diagnostic Figure
-    figure('Color', 'w', 'Position', [50, 70, 1450, 480]);
+    %% Unified Single Figure (Figure 1: 3 Panels Top, Current Panel Full-Width Bottom)
+    has_current = isstruct(I_hist) && isfield(I_hist, 'I_e_pos');
+    t_axis = (1:cfg.n_steps) * cfg.dt * 1e9;
 
-    % Panel 1: 2D Electrostatic Potential + Magnetic Field + Active Electrons
-    subplot(1, 3, 1);
+    if has_current
+        fig = figure('Color', 'w', 'Theme', 'light', 'Position', [50, 40, 1450, 820]);
+        t_layout = tiledlayout(2, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
+    else
+        fig = figure('Color', 'w', 'Theme', 'light', 'Position', [50, 70, 1450, 480]);
+        t_layout = tiledlayout(1, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
+    end
+
+    % --- Panel 1 (Top Left): 2D Electrostatic Potential + B-Field + Active Electrons ---
+    nexttile(1);
     contourf(sim_grid.X * 1000, sim_grid.Y * 1000, sim_grid.phi, 35, 'LineColor', 'none');
-    colormap(gca, 'turbo'); colorbar; hold on;
-    streamslice(sim_grid.X * 1000, sim_grid.Y * 1000, sim_grid.Bx, sim_grid.By, 1.5);
-    plot([cfg.x(sim_grid.i_start), cfg.x(sim_grid.i_end)]*1000, [cfg.y(sim_grid.j_neg), cfg.y(sim_grid.j_neg)]*1000, 'r-', 'LineWidth', 3.5);
-    plot([cfg.x(sim_grid.i_start), cfg.x(sim_grid.i_end)]*1000, [cfg.y(sim_grid.j_pos), cfg.y(sim_grid.j_pos)]*1000, 'b-', 'LineWidth', 3.5);
+    colormap(gca, 'turbo');
+    cb = colorbar;
+    cb.Color = 'k';
+    hold on;
+
+    h_stream = streamslice(sim_grid.X * 1000, sim_grid.Y * 1000, sim_grid.Bx, sim_grid.By, 1.5);
+    set(h_stream, 'Color', [0.15 0.15 0.15], 'LineWidth', 0.9);
+
+    plot([cfg.x(sim_grid.i_start), cfg.x(sim_grid.i_end)] * 1000, ...
+         [cfg.y(sim_grid.j_neg),   cfg.y(sim_grid.j_neg)] * 1000, 'r-', 'LineWidth', 3.5);
+    plot([cfg.x(sim_grid.i_start), cfg.x(sim_grid.i_end)] * 1000, ...
+         [cfg.y(sim_grid.j_pos),   cfg.y(sim_grid.j_pos)] * 1000, 'b-', 'LineWidth', 3.5);
+
     if ~isempty(state.e_pos)
-        plot(state.e_pos(:,1)*1000, state.e_pos(:,2)*1000, 'w.', 'MarkerSize', 4);
+        plot(state.e_pos(:,1) * 1000, state.e_pos(:,2) * 1000, 'wo', ...
+            'MarkerSize', 3.5, 'MarkerFaceColor', 'w', 'MarkerEdgeColor', 'k', 'LineWidth', 0.4);
     end
     hold off;
     xlabel('x (mm)'); ylabel('y (mm)');
     title('2D Potential \phi(x,y), B-Field & Active e^-');
 
-    % Panel 2: All Collision Channels
-    subplot(1, 3, 2);
+    % --- Panel 2 (Top Middle): All Collision Channels ---
+    nexttile(2);
     labels = {'e-K El', 'e-K Exc', 'e-K Ion', 'e-Ar El', 'e-Ar Exc', 'e-Ar Ion', ...
               'K-K', 'Ar-Ar', 'K-Ar', 'Ion CX/CT', 'e-e Coul'};
     cats = reordercats(categorical(labels), labels);
@@ -94,9 +109,8 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, sim_gri
     ylabel('Total Collision Events');
     title('PIC-MCC Collision Channels');
 
-    % Panel 3: Species Concentration Evolution
-    subplot(1, 3, 3);
-    t_axis = (1:cfg.n_steps) * cfg.dt * 1e9;
+    % --- Panel 3 (Top Right): Species Concentration Evolution ---
+    nexttile(3);
     hold on;
     for idx = find(max(conc_K_hist, [], 1) > 0)
         plot(t_axis, conc_K_hist(:, idx), '-', 'LineWidth', 2.0, 'DisplayName', K_names{idx});
@@ -109,18 +123,51 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, atomic, cfg, sim_gri
     title(sprintf('Species Evolution (x_K = %.0f%%, Ar = %.0f%%)', 100*cfg.x_K, 100*cfg.x_Ar));
     legend('Location', 'eastoutside');
 
-    % Apply to all axes in the figure at the end of plot_sim_results.m:
-    all_axes = findall(gcf, 'Type', 'axes');
+    % --- Panel 4 (Bottom Full-Width): Smoothed Current + Cumulative Charge ---
+    if has_current
+        nexttile(4, [1, 3]); % Span all 3 columns underneath the top row
+
+        % Smooth current over a wide 4 ns window (2000 steps at dt = 2 ps) to eliminate spikes
+        win = min(2000, max(50, floor(cfg.n_steps / 15)));
+        Ie_pos_mA   = movmean(I_hist.I_e_pos, win) * 1e3;
+        Iion_neg_mA = movmean(I_hist.I_ion_neg, win) * 1e3;
+
+        % Cumulative charge collected [pC]
+        Qe_pos_pC   = cumsum(I_hist.I_e_pos)   * cfg.dt * 1e12;
+        Qion_neg_pC = cumsum(I_hist.I_ion_neg) * cfg.dt * 1e12;
+
+        yyaxis left;
+        hold on;
+        plot(t_axis, Ie_pos_mA,   'b-',  'LineWidth', 2.2, 'DisplayName', 'e^- Current at Anode (+) [mA]');
+        plot(t_axis, Iion_neg_mA, 'r-',  'LineWidth', 2.2, 'DisplayName', 'Ion Current at Cathode (-) [mA]');
+        hold off;
+        ylabel('Smoothed Current (mA)');
+        ylim([0, max([max(Ie_pos_mA), max(Iion_neg_mA), 1e-3]) * 1.25]);
+
+        yyaxis right;
+        hold on;
+        plot(t_axis, Qe_pos_pC,   'b--', 'LineWidth', 1.8, 'DisplayName', 'Cumulative e^- Charge at (+) [pC]');
+        plot(t_axis, Qion_neg_pC, 'r--', 'LineWidth', 1.8, 'DisplayName', 'Cumulative Ion Charge at (-) [pC]');
+        hold off;
+        ylabel('Cumulative Collected Charge (pC)');
+
+        grid on;
+        xlabel('Time (ns)');
+        title(sprintf('Electrode Current (%.1f ns Moving Avg) & Cumulative Charge Collected', win * cfg.dt * 1e9));
+        legend('Location', 'northwest');
+    end
+
+    %% Force Crisp Black Styling on All Elements
+    all_axes = findall(fig, 'Type', 'axes');
     set(all_axes, 'XColor', 'k', 'YColor', 'k', 'ZColor', 'k', ...
         'GridColor', [0.15 0.15 0.15], 'GridAlpha', 0.25, 'FontWeight', 'bold');
 
-    all_text = findall(gcf, 'Type', 'text');
+    all_text = findall(fig, 'Type', 'text');
     set(all_text, 'Color', 'k');
 
-    cb = findall(gcf, 'Type', 'colorbar');
-    set(cb, 'Color', 'k');
+    cb = findall(fig, 'Type', 'colorbar');
+    if ~isempty(cb), set(cb, 'Color', 'k'); end
 
-    lgd = findall(gcf, 'Type', 'legend');
-    set(lgd, 'TextColor', 'k', 'Color', 'w', 'EdgeColor', 'k');
-
+    lgd = findall(fig, 'Type', 'legend');
+    if ~isempty(lgd), set(lgd, 'TextColor', 'k', 'Color', 'w', 'EdgeColor', 'k'); end
 end

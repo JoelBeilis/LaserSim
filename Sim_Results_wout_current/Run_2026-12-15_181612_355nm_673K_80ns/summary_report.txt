@@ -1,0 +1,34 @@
+===========================================================================
+  SIMULATION CONFIGURATION & SUMMARY
+===========================================================================
+  Laser: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 1.09e+15 m^-3
+  Gas Temp: 673.15 K (400.0 C) | x_K: 0.50 | dt: 2.0e-12 s | t_total: 80.0 ns | Elapsed: 236.87 s
+  Bias & Magnet: V_neg = -30.0 V | V_pos = 1000.0 V | M_dipole = 0.0125 A*m^2 | n_passes = 5
+---------------------------------------------------------------------------
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+---------------------------------------------------------------------------
+  Electrode (+) Collection  : 3009 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 16 electrons
+  Active Electrons In-Flight: 2361 electrons
+  Ions Neutralized at (-)   : 25 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 1411 / 1038 / 274 / 346
+    e- + Ar (El / Exc / Ion)       : 414 / 19 / 40
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 4 / 3 / 16
+    Charge Exch (K+K / Ar+Ar / Ar+K): 17 / 0 / 0
+    e- + e- Coulomb Scattering     : 1527
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.0650e+18 |     99.9982% |     39.2757%
+  K+              |     1.4525e+14 |      0.0018% |      0.0007%
+  K^2+            |     5.4604e+10 |      0.0000% |      0.0000%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2469e+19 |    100.0000% |     60.7236%
+  Ar+             |     1.0102e+12 |      0.0000% |      0.0000%
+===========================================================================

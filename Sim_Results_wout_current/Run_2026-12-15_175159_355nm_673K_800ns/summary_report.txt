@@ -1,0 +1,34 @@
+===========================================================================
+  SIMULATION CONFIGURATION & SUMMARY
+===========================================================================
+  Laser: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 2.18e+15 m^-3
+  Gas Temp: 673.15 K (400.0 C) | x_K: 0.50 | dt: 2.0e-12 s | t_total: 800.0 ns | Elapsed: 2611.48 s
+  Bias & Magnet: V_neg = -30.0 V | V_pos = 100.0 V | M_dipole = 0.0025 A*m^2 | n_passes = 10
+---------------------------------------------------------------------------
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+---------------------------------------------------------------------------
+  Electrode (+) Collection  : 257 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 3182 electrons
+  Active Electrons In-Flight: 3086 electrons
+  Ions Neutralized at (-)   : 541 ions
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 38704 / 7030 / 1399 / 1512
+    e- + Ar (El / Exc / Ion)       : 2144 / 3 / 13
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 82 / 36 / 203
+    Charge Exch (K+K / Ar+Ar / Ar+K): 282 / 0 / 0
+    e- + e- Coulomb Scattering     : 380938
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 800.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     7.5242e+18 |     99.9957% |     37.5920%
+  K+              |     3.2592e+14 |      0.0043% |      0.0016%
+  K^2+            |     1.0920e+11 |      0.0000% |      0.0000%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2491e+19 |    100.0000% |     62.4063%
+  Ar+             |     6.0062e+11 |      0.0000% |      0.0000%
+===========================================================================

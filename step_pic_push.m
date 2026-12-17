@@ -3,6 +3,15 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
 
     Ny = cfg.Ny; Nx = cfg.Nx; h = cfg.h;
     cell_vol = h^2 * 1.0; % Unit 1m depth in z
+
+    % Reset instantaneous electrode currents [A] for this time step
+    stats.I_e_pos   = 0;
+    stats.I_e_neg   = 0;
+    stats.I_ion_pos = 0;
+    stats.I_ion_neg = 0;
+
+    % Converts 1 unit of elementary charge hit in this step to Amperes [A]
+    charge_to_amps = (phys.q_e * cfg.plasma_weight * cfg.Lz) / cfg.dt;
     
     %% 1. Vectorized Bilinear Cloud-in-Cell (CIC) Charge Deposition
     rho = zeros(Ny, Nx);
@@ -79,13 +88,20 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
         yp_new = yp + vy_new * dt;
         
         % Electrode & Wall Boundary Absorption
-        hit_pos = (yp_new >= y_pos_el) & (xp_new >= x_el_min) & (xp_new <= x_el_max);
-        hit_neg = (yp_new <= y_neg_el) & (xp_new >= x_el_min) & (xp_new <= x_el_max);
+        hit_pos  = (yp_new >= y_pos_el) & (xp_new >= x_el_min) & (xp_new <= x_el_max);
+        hit_neg  = (yp_new <= y_neg_el) & (xp_new >= x_el_min) & (xp_new <= x_el_max);
         hit_wall = (xp_new <= 0) | (xp_new >= cfg.Lx) | (yp_new <= 0) | (yp_new >= cfg.Ly);
         
-        stats.collected_pos = stats.collected_pos + sum(hit_pos);
-        stats.lost_neg      = stats.lost_neg      + sum(hit_neg);
+        n_e_pos_step = sum(hit_pos);
+        n_e_neg_step = sum(hit_neg);
+
+        stats.collected_pos = stats.collected_pos + n_e_pos_step;
+        stats.lost_neg      = stats.lost_neg      + n_e_neg_step;
         stats.lost_wall     = stats.lost_wall     + sum(hit_wall & ~hit_pos & ~hit_neg);
+
+        % Electron current at electrodes [A]
+        stats.I_e_pos =  n_e_pos_step * charge_to_amps;
+        stats.I_e_neg = -n_e_neg_step * charge_to_amps;
         
         keep = ~(hit_pos | hit_neg | hit_wall);
         state.e_pos = [xp_new(keep), yp_new(keep)];
@@ -93,6 +109,9 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
     end
     
     %% 5. Advance Heavy Particles + Neutralize Ions Striking Electrodes
+    Z_pos_sum = 0;
+    Z_neg_sum = 0;
+
     if cfg.N_macro_K > 0
         if ~isempty(k_ion_idx)
             [Ex_k, Ey_k] = gather_cic_vec(state.K_pos(k_ion_idx,1), state.K_pos(k_ion_idx,2), grid.Ex, grid.Ey, Nx, Ny, h);
@@ -103,12 +122,23 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
         state.K_pos = state.K_pos + state.K_vel(:, 1:2) * cfg.dt;
         
         % Surface neutralization at Cathode (-)
-        neut_hit = (state.K_charge > 0) & (state.K_pos(:,2) <= y_neg_el) & ...
-                   (state.K_pos(:,1) >= x_el_min) & (state.K_pos(:,1) <= x_el_max);
-        if any(neut_hit)
-            state.K_charge(neut_hit) = 0;
-            stats.ions_neutralized = stats.ions_neutralized + sum(neut_hit);
+        neut_hit_neg_K = (state.K_charge > 0) & (state.K_pos(:,2) <= y_neg_el) & ...
+                         (state.K_pos(:,1) >= x_el_min) & (state.K_pos(:,1) <= x_el_max);
+        if any(neut_hit_neg_K)
+            Z_neg_sum = Z_neg_sum + sum(state.K_charge(neut_hit_neg_K));
+            state.K_charge(neut_hit_neg_K) = 0;
+            stats.ions_neutralized = stats.ions_neutralized + sum(neut_hit_neg_K);
         end
+
+        % Optional: track ions striking Anode (+)
+        neut_hit_pos_K = (state.K_charge > 0) & (state.K_pos(:,2) >= y_pos_el) & ...
+                         (state.K_pos(:,1) >= x_el_min) & (state.K_pos(:,1) <= x_el_max);
+        if any(neut_hit_pos_K)
+            Z_pos_sum = Z_pos_sum + sum(state.K_charge(neut_hit_pos_K));
+            state.K_charge(neut_hit_pos_K) = 0;
+            stats.ions_neutralized = stats.ions_neutralized + sum(neut_hit_pos_K);
+        end
+
         [state.K_pos, state.K_vel] = reflect_walls(state.K_pos, state.K_vel, cfg.Lx, cfg.Ly);
     end
     
@@ -121,14 +151,28 @@ function [state, grid, stats] = step_pic_push(state, grid, stats, cfg, phys)
         end
         state.Ar_pos = state.Ar_pos + state.Ar_vel(:, 1:2) * cfg.dt;
         
-        neut_hit_ar = (state.Ar_charge > 0) & (state.Ar_pos(:,2) <= y_neg_el) & ...
-                      (state.Ar_pos(:,1) >= x_el_min) & (state.Ar_pos(:,1) <= x_el_max);
-        if any(neut_hit_ar)
-            state.Ar_charge(neut_hit_ar) = 0;
-            stats.ions_neutralized = stats.ions_neutralized + sum(neut_hit_ar);
+        neut_hit_neg_Ar = (state.Ar_charge > 0) & (state.Ar_pos(:,2) <= y_neg_el) & ...
+                          (state.Ar_pos(:,1) >= x_el_min) & (state.Ar_pos(:,1) <= x_el_max);
+        if any(neut_hit_neg_Ar)
+            Z_neg_sum = Z_neg_sum + sum(state.Ar_charge(neut_hit_neg_Ar));
+            state.Ar_charge(neut_hit_neg_Ar) = 0;
+            stats.ions_neutralized = stats.ions_neutralized + sum(neut_hit_neg_Ar);
         end
+
+        neut_hit_pos_Ar = (state.Ar_charge > 0) & (state.Ar_pos(:,2) >= y_pos_el) & ...
+                          (state.Ar_pos(:,1) >= x_el_min) & (state.Ar_pos(:,1) <= x_el_max);
+        if any(neut_hit_pos_Ar)
+            Z_pos_sum = Z_pos_sum + sum(state.Ar_charge(neut_hit_pos_Ar));
+            state.Ar_charge(neut_hit_pos_Ar) = 0;
+            stats.ions_neutralized = stats.ions_neutralized + sum(neut_hit_pos_Ar);
+        end
+
         [state.Ar_pos, state.Ar_vel] = reflect_walls(state.Ar_pos, state.Ar_vel, cfg.Lx, cfg.Ly);
     end
+
+    % Total ion current at electrodes [A]
+    stats.I_ion_pos = Z_pos_sum * charge_to_amps;
+    stats.I_ion_neg = Z_neg_sum * charge_to_amps;
 end
 
 function rho = deposit_cic_vec(rho, pos, q_vec, Nx, Ny, h, cell_vol)

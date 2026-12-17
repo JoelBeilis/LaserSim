@@ -14,16 +14,16 @@ function [phys, cfg, grid] = sim_config()
 
     %% 2. User-Tunable Run Settings (EDIT THESE BETWEEN RUNS)
     cfg.laser_lambda_nm = 355;      % Laser wavelength [nm]: Allowed = 1064, 532, 355
-    cfg.n_passes        = 10;       % Number of multi-pass cavity reflections [-]
-    cfg.x_K             = 0.50;     % Potassium mole fraction (0 <= x_K <= 1) [-]
+    cfg.n_passes        = 5;        % Number of multi-pass cavity reflections
+    cfg.x_K             = 0.50;     % Potassium mole fraction (0 <= x_K <= 1)
     cfg.T_gas           = 673.15;   % Neutral gas temperature [K] (673.15 K = 400 C)
     cfg.V_neg           = -30.0;    % Cathode (-) electrode bias [V]
-    cfg.V_pos           = 15.0;     % Collector (+) electrode bias [V]
-    cfg.M_dipole        = 0.025;    % External magnet dipole moment [A*m^2]
+    cfg.V_pos           = 1.0;      % Collector (+) electrode bias [V]
+    cfg.M_dipole        = 0.0125;   % External magnet dipole moment [A*m^2]
     cfg.t_total         = 80.0e-9;  % Total simulation duration [s] (80 ns)
 
     %% 3. Fixed Gas, Laser Geometry & Chamber Dimensions
-    cfg.x_Ar         = 1.0 - cfg.x_K;            % Argon mole fraction [-]
+    cfg.x_Ar         = 1.0 - cfg.x_K;            % Argon mole fraction 
     cfg.n_total_init = 2.5e19;                   % Total initial neutral gas density [m^-3]
     cfg.n_K_init     = cfg.x_K  * cfg.n_total_init; % Initial neutral K density [m^-3]
     cfg.n_Ar_init    = cfg.x_Ar * cfg.n_total_init; % Initial neutral Ar density [m^-3]
@@ -38,6 +38,7 @@ function [phys, cfg, grid] = sim_config()
     % 2D Cartesian Mesh (80 mm x 40 mm, h = 0.5 mm -> 13,041 nodes)
     cfg.Lx = 0.08;                  % Chamber horizontal length [m]
     cfg.Ly = 0.04;                  % Chamber vertical height [m]
+    cfg.Lz = 0.04;                  % Electrode depth [m] (e.g., 40 mm into the page; set to 1.0 for A/m)
     cfg.Nx = 161;                   % Number of horizontal grid nodes [-]
     cfg.Ny = 81;                    % Number of vertical grid nodes [-]
     cfg.h  = cfg.Lx / (cfg.Nx - 1); % Uniform grid cell size [m] (0.5 mm)
