@@ -4,6 +4,8 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_gri
 %   Top row:    [1] 2D Potential/B-Field/e-  [2] Collision Channels  [3] Species Evolution
 %   Bottom row: [4] Smoothed Electrode Current (mA) + Cumulative Charge (pC)
 
+    has_current = isstruct(I_hist) && isfield(I_hist, 'I_e_pos');
+
     fprintf('\n===========================================================================\n');
     fprintf('  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY\n');
     fprintf('===========================================================================\n');
@@ -12,6 +14,41 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_gri
     fprintf('  Chamber Wall Loss         : %d electrons\n', stats.lost_wall);
     fprintf('  Active Electrons In-Flight: %d electrons\n', size(state.e_pos, 1));
     fprintf('  Ions Neutralized at (-)   : %d ions\n', stats.ions_neutralized);
+
+    % --- NEW: Electrical Performance & Extraction Efficiency Block ---
+    if has_current
+        dt = cfg.dt;
+        win = min(2000, max(50, floor(cfg.n_steps / 15))); % Synced 4.0 ns window
+
+        Ie_pos_sm   = movmean(I_hist.I_e_pos, win) * 1e3;     % [mA]
+        Iion_neg_sm = movmean(I_hist.I_ion_neg, win) * 1e3;   % [mA]
+
+        Q_e_pos_pC   = sum(I_hist.I_e_pos)   * dt * 1e12;     % Total e- charge at (+) [pC]
+        Q_ion_neg_pC = sum(I_hist.I_ion_neg) * dt * 1e12;     % Total ion charge at (-) [pC]
+
+        I_avg_e_mA   = mean(I_hist.I_e_pos) * 1e3;            % Average e- current over run [mA]
+        V_gap        = abs(cfg.V_pos - cfg.V_neg);            % Bias voltage across gap [V]
+        P_peak_mW    = max(Ie_pos_sm) * V_gap;                % Peak electrical power [mW]
+        E_coll_pJ    = (Q_e_pos_pC * 1e-12) * V_gap * 1e12;   % Total collected energy [pJ]
+
+        n_spawned_tot = stats.collected_pos + stats.lost_neg + stats.lost_wall + size(state.e_pos, 1);
+        eta_coll_pct  = 100 * stats.collected_pos / max(n_spawned_tot, 1);
+        eta_wall_pct  = 100 * stats.lost_wall     / max(n_spawned_tot, 1);
+
+        fprintf('---------------------------------------------------------------------------\n');
+        fprintf('  [Electrical Performance & Extraction Efficiency | %.1f ns Avg]\n', win * dt * 1e9);
+        fprintf('    e- Current at Anode (+)    : Peak = %.4f mA | Avg = %.4f mA | Final = %.4f mA\n', ...
+            max(Ie_pos_sm), I_avg_e_mA, Ie_pos_sm(end));
+        fprintf('    Ion Current at Cathode (-) : Peak = %.4f mA | Final = %.4f mA\n', ...
+            max(Iion_neg_sm), Iion_neg_sm(end));
+        fprintf('    Total Charge Collected     : e- (+) = %.3f pC | Ion (-) = %.3f pC\n', ...
+            Q_e_pos_pC, Q_ion_neg_pC);
+        fprintf('    Power & Energy (dV = %.1f V): Peak = %.3f mW | Collected = %.3f pJ\n', ...
+            V_gap, P_peak_mW, E_coll_pJ);
+        fprintf('    Collection Efficiency      : %.2f%% to (+) | %.2f%% Wall Loss | %.2f%% In-Flight\n', ...
+            eta_coll_pct, eta_wall_pct, 100 - eta_coll_pct - eta_wall_pct);
+    end
+
     fprintf('---------------------------------------------------------------------------\n');
     fprintf('  [Electron - K / Ar Collisions]\n');
     fprintf('    e- + K  (El / 4p / High / Ion) : %d / %d / %d / %d\n', ...
@@ -60,15 +97,14 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_gri
     fprintf('===========================================================================\n\n');
 
     %% Unified Single Figure (Figure 1: 3 Panels Top, Current Panel Full-Width Bottom)
-    has_current = isstruct(I_hist) && isfield(I_hist, 'I_e_pos');
     t_axis = (1:cfg.n_steps) * cfg.dt * 1e9;
 
     if has_current
         fig = figure('Color', 'w', 'Theme', 'light', 'Position', [50, 40, 1450, 820]);
-        t_layout = tiledlayout(2, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
+        tiledlayout(2, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
     else
         fig = figure('Color', 'w', 'Theme', 'light', 'Position', [50, 70, 1450, 480]);
-        t_layout = tiledlayout(1, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
+        tiledlayout(1, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
     end
 
     % --- Panel 1 (Top Left): 2D Electrostatic Potential + B-Field + Active Electrons ---
@@ -125,9 +161,9 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_gri
 
     % --- Panel 4 (Bottom Full-Width): Smoothed Current + Cumulative Charge ---
     if has_current
-        nexttile(4, [1, 3]); % Span all 3 columns underneath the top row
+        ax4 = nexttile(4, [1, 3]); % Span all 3 columns underneath the top row
 
-        % Smooth current over a wide 4 ns window (2000 steps at dt = 2 ps) to eliminate spikes
+        % Smooth current over a wide 4 ns window (2000 steps at dt = 2 ps)
         win = min(2000, max(50, floor(cfg.n_steps / 15)));
         Ie_pos_mA   = movmean(I_hist.I_e_pos, win) * 1e3;
         Iion_neg_mA = movmean(I_hist.I_ion_neg, win) * 1e3;
@@ -151,9 +187,14 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_gri
         hold off;
         ylabel('Cumulative Collected Charge (pC)');
 
+        % Ensure consistent axis colors on both left and right sides
+        ax4.YAxis(1).Color = 'k';
+        ax4.YAxis(2).Color = 'k';
+
         grid on;
         xlabel('Time (ns)');
-        title(sprintf('Electrode Current (%.1f ns Moving Avg) & Cumulative Charge Collected', win * cfg.dt * 1e9));
+        title(sprintf('Electrode Current (%.1f ns Avg) & Cumulative Charge  |  %d nm, V_{pos} = %.1f V, M = %.4f A\\cdotm^2', ...
+            win * cfg.dt * 1e9, cfg.laser_lambda_nm, cfg.V_pos, cfg.M_dipole));
         legend('Location', 'northwest');
     end
 

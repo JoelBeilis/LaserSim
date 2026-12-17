@@ -18,8 +18,8 @@ function [phys, cfg, grid] = sim_config()
     cfg.x_K             = 0.50;     % Potassium mole fraction (0 <= x_K <= 1)
     cfg.T_gas           = 673.15;   % Neutral gas temperature [K] (673.15 K = 400 C)
     cfg.V_neg           = -30.0;    % Cathode (-) electrode bias [V]
-    cfg.V_pos           = 1.0;      % Collector (+) electrode bias [V]
-    cfg.M_dipole        = 0.0125;   % External magnet dipole moment [A*m^2]
+    cfg.V_pos           = 100.0;      % Collector (+) electrode bias [V]
+    cfg.M_dipole        = 0.008;    % External magnet dipole moment [A*m^2]
     cfg.t_total         = 80.0e-9;  % Total simulation duration [s] (80 ns)
 
     %% 3. Fixed Gas, Laser Geometry & Chamber Dimensions

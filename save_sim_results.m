@@ -29,10 +29,6 @@ function run_dir = save_sim_results(scriptDir, cfg, phys, stats, conc_K_hist, co
         exportgraphics(all_figs(1), fullfile(run_dir, 'plots.png'), 'Resolution', 300);
         savefig(all_figs(1), fullfile(run_dir, 'plots.fig'));
     end
-    if numel(all_figs) >= 2 && isstruct(I_hist) && isfield(I_hist, 'I_e_pos')
-        exportgraphics(all_figs(2), fullfile(run_dir, 'currents.png'), 'Resolution', 300);
-        savefig(all_figs(2), fullfile(run_dir, 'currents.fig'));
-    end
 
     %% 3. Write Complete Configuration, Currents, Collision Summary & Species Table to Text File
     fid = fopen(fullfile(run_dir, 'summary_report.txt'), 'w');
@@ -60,15 +56,36 @@ function run_dir = save_sim_results(scriptDir, cfg, phys, stats, conc_K_hist, co
 
     % Optional Electrode Current Summary
     if isstruct(I_hist) && isfield(I_hist, 'I_e_pos')
-        win = min(100, max(1, floor(cfg.n_steps / 20)));
-        Ie_pos_sm   = movmean(I_hist.I_e_pos, win) * 1e3;
-        Iion_neg_sm = movmean(I_hist.I_ion_neg, win) * 1e3;
+        dt = cfg.dt;
+        win = min(2000, max(50, floor(cfg.n_steps / 15)));
+
+        Ie_pos_sm   = movmean(I_hist.I_e_pos, win) * 1e3;     % [mA]
+        Iion_neg_sm = movmean(I_hist.I_ion_neg, win) * 1e3;   % [mA]
+
+        Q_e_pos_pC   = sum(I_hist.I_e_pos)   * dt * 1e12;     % Total e- charge at (+) [pC]
+        Q_ion_neg_pC = sum(I_hist.I_ion_neg) * dt * 1e12;     % Total ion charge at (-) [pC]
+
+        I_avg_e_mA   = mean(I_hist.I_e_pos) * 1e3;            % Average e- current over run [mA]
+        V_gap        = abs(cfg.V_pos - cfg.V_neg);            % Bias voltage across gap [V]
+        P_peak_mW    = max(Ie_pos_sm) * V_gap;                % Peak electrical power [mW]
+        E_coll_pJ    = (Q_e_pos_pC * 1e-12) * V_gap * 1e12;   % Total collected energy [pJ]
+
+        n_spawned_tot = stats.collected_pos + stats.lost_neg + stats.lost_wall + size(state.e_pos, 1);
+        eta_coll_pct  = 100 * stats.collected_pos / max(n_spawned_tot, 1);
+        eta_wall_pct  = 100 * stats.lost_wall     / max(n_spawned_tot, 1);
+
         fprintf(fid, '---------------------------------------------------------------------------\n');
-        fprintf(fid, '  [Electrode Currents - %.0f-step Moving Average]\n', win);
-        fprintf(fid, '    e- Current at Anode (+)    : Peak = %.4f mA | Final = %.4f mA\n', ...
-            max(Ie_pos_sm), Ie_pos_sm(end));
+        fprintf(fid, '  [Electrical Performance & Extraction Efficiency | %.1f ns Avg]\n', win * dt * 1e9);
+        fprintf(fid, '    e- Current at Anode (+)    : Peak = %.4f mA | Avg = %.4f mA | Final = %.4f mA\n', ...
+            max(Ie_pos_sm), I_avg_e_mA, Ie_pos_sm(end));
         fprintf(fid, '    Ion Current at Cathode (-) : Peak = %.4f mA | Final = %.4f mA\n', ...
             max(Iion_neg_sm), Iion_neg_sm(end));
+        fprintf(fid, '    Total Charge Collected     : e- (+) = %.3f pC | Ion (-) = %.3f pC\n', ...
+            Q_e_pos_pC, Q_ion_neg_pC);
+        fprintf(fid, '    Power & Energy (dV = %.1f V): Peak = %.3f mW | Collected = %.3f pJ\n', ...
+            V_gap, P_peak_mW, E_coll_pJ);
+        fprintf(fid, '    Collection Efficiency      : %.2f%% to (+) | %.2f%% Wall Loss | %.2f%% In-Flight\n', ...
+            eta_coll_pct, eta_wall_pct, 100 - eta_coll_pct - eta_wall_pct);
     end
 
     fprintf(fid, '---------------------------------------------------------------------------\n');
