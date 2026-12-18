@@ -32,6 +32,13 @@ function run_dir = save_sim_results(scriptDir, cfg, phys, stats, conc_K_hist, co
 
     %% 3. Write Complete Configuration, Currents, Collision Summary & Species Table to Text File
     fid = fopen(fullfile(run_dir, 'summary_report.txt'), 'w');
+    % Chamber Collection & Collision Tallies
+    n_K_ions  = sum(state.K_charge > 0);
+    n_Ar_ions = sum(state.Ar_charge > 0);
+    n_ions_active = n_K_ions + n_Ar_ions;
+
+    fprintf(fid, '  Active Ions In-Flight     : %d ions (%d K-ions, %d Ar-ions)\n', ...
+        n_ions_active, n_K_ions, n_Ar_ions);
 
     % Header & Laser Configuration
     fprintf(fid, '===========================================================================\n');
@@ -78,14 +85,22 @@ function run_dir = save_sim_results(scriptDir, cfg, phys, stats, conc_K_hist, co
         fprintf(fid, '  [Electrical Performance & Extraction Efficiency | %.1f ns Avg]\n', win * dt * 1e9);
         fprintf(fid, '    e- Current at Anode (+)    : Peak = %.4f mA | Avg = %.4f mA | Final = %.4f mA\n', ...
             max(Ie_pos_sm), I_avg_e_mA, Ie_pos_sm(end));
-        fprintf(fid, '    Ion Current at Cathode (-) : Peak = %.4f mA | Final = %.4f mA\n', ...
-            max(Iion_neg_sm), Iion_neg_sm(end));
         fprintf(fid, '    Total Charge Collected     : e- (+) = %.3f pC | Ion (-) = %.3f pC\n', ...
             Q_e_pos_pC, Q_ion_neg_pC);
         fprintf(fid, '    Power & Energy (dV = %.1f V): Peak = %.3f mW | Collected = %.3f pJ\n', ...
             V_gap, P_peak_mW, E_coll_pJ);
         fprintf(fid, '    Collection Efficiency      : %.2f%% to (+) | %.2f%% Wall Loss | %.2f%% In-Flight\n', ...
             eta_coll_pct, eta_wall_pct, 100 - eta_coll_pct - eta_wall_pct);
+
+        I_avg_ion_mA = mean(I_hist.I_ion_neg) * 1e3;
+        n_ions_tot   = stats.ions_neutralized + n_ions_active;
+        eta_ion_pct  = 100 * stats.ions_neutralized / max(n_ions_tot, 1);
+
+        fprintf(fid, '    Ion Current at Cathode (-) : Peak = %.4f mA | Avg = %.4f mA | Final = %.4f mA\n', ...
+            max(Iion_neg_sm), I_avg_ion_mA, Iion_neg_sm(end));
+        fprintf(fid, '    Ion Neutralization Eff.    : %.2f%% at (-) | %.2f%% In-Flight\n', ...
+            eta_ion_pct, 100 - eta_ion_pct);
+
     end
 
     fprintf(fid, '---------------------------------------------------------------------------\n');

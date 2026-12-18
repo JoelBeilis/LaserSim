@@ -1,10 +1,15 @@
 %% PLOT_SIM_RESULTS Prints PIC-MCC metrics, species population table, and unified 4-panel figure
 function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_grid, state)
 % All plots are placed inside a single Figure 1:
-%   Top row:    [1] 2D Potential/B-Field/e-  [2] Collision Channels  [3] Species Evolution
-%   Bottom row: [4] Smoothed Electrode Current (mA) + Cumulative Charge (pC)
+%   Top row:    [1] 2D Potential/B-Field/e-/Ions  [2] Collision Channels  [3] Species Evolution
+%   Bottom row: [4] Smoothed Electron & Ion Current (mA) + Cumulative Charge (pC)
 
     has_current = isstruct(I_hist) && isfield(I_hist, 'I_e_pos');
+
+    % Live ion counts
+    n_K_ions  = sum(state.K_charge > 0);
+    n_Ar_ions = sum(state.Ar_charge > 0);
+    n_ions_active = n_K_ions + n_Ar_ions;
 
     fprintf('\n===========================================================================\n');
     fprintf('  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY\n');
@@ -13,9 +18,11 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_gri
     fprintf('  Electrode (-) Loss        : %d electrons\n', stats.lost_neg);
     fprintf('  Chamber Wall Loss         : %d electrons\n', stats.lost_wall);
     fprintf('  Active Electrons In-Flight: %d electrons\n', size(state.e_pos, 1));
+    fprintf('  Active Ions In-Flight     : %d ions (%d K-ions, %d Ar-ions)\n', ...
+        n_ions_active, n_K_ions, n_Ar_ions);
     fprintf('  Ions Neutralized at (-)   : %d ions\n', stats.ions_neutralized);
 
-    % --- NEW: Electrical Performance & Extraction Efficiency Block ---
+    % --- Electrical Performance & Extraction Efficiency (Electrons + Ions) ---
     if has_current
         dt = cfg.dt;
         win = min(2000, max(50, floor(cfg.n_steps / 15))); % Synced 4.0 ns window
@@ -26,27 +33,33 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_gri
         Q_e_pos_pC   = sum(I_hist.I_e_pos)   * dt * 1e12;     % Total e- charge at (+) [pC]
         Q_ion_neg_pC = sum(I_hist.I_ion_neg) * dt * 1e12;     % Total ion charge at (-) [pC]
 
-        I_avg_e_mA   = mean(I_hist.I_e_pos) * 1e3;            % Average e- current over run [mA]
+        I_avg_e_mA   = mean(I_hist.I_e_pos) * 1e3;            % Average e- current [mA]
+        I_avg_ion_mA = mean(I_hist.I_ion_neg) * 1e3;          % Average ion current [mA]
         V_gap        = abs(cfg.V_pos - cfg.V_neg);            % Bias voltage across gap [V]
         P_peak_mW    = max(Ie_pos_sm) * V_gap;                % Peak electrical power [mW]
-        E_coll_pJ    = (Q_e_pos_pC * 1e-12) * V_gap * 1e12;   % Total collected energy [pJ]
+        E_coll_pJ    = (Q_e_pos_pC * 1e-12) * V_gap * 1e12;   % Total collected e- energy [pJ]
 
         n_spawned_tot = stats.collected_pos + stats.lost_neg + stats.lost_wall + size(state.e_pos, 1);
         eta_coll_pct  = 100 * stats.collected_pos / max(n_spawned_tot, 1);
         eta_wall_pct  = 100 * stats.lost_wall     / max(n_spawned_tot, 1);
 
+        n_ions_tot    = stats.ions_neutralized + n_ions_active;
+        eta_ion_pct   = 100 * stats.ions_neutralized / max(n_ions_tot, 1);
+
         fprintf('---------------------------------------------------------------------------\n');
         fprintf('  [Electrical Performance & Extraction Efficiency | %.1f ns Avg]\n', win * dt * 1e9);
         fprintf('    e- Current at Anode (+)    : Peak = %.4f mA | Avg = %.4f mA | Final = %.4f mA\n', ...
             max(Ie_pos_sm), I_avg_e_mA, Ie_pos_sm(end));
-        fprintf('    Ion Current at Cathode (-) : Peak = %.4f mA | Final = %.4f mA\n', ...
-            max(Iion_neg_sm), Iion_neg_sm(end));
+        fprintf('    Ion Current at Cathode (-) : Peak = %.4f mA | Avg = %.4f mA | Final = %.4f mA\n', ...
+            max(Iion_neg_sm), I_avg_ion_mA, Iion_neg_sm(end));
         fprintf('    Total Charge Collected     : e- (+) = %.3f pC | Ion (-) = %.3f pC\n', ...
             Q_e_pos_pC, Q_ion_neg_pC);
         fprintf('    Power & Energy (dV = %.1f V): Peak = %.3f mW | Collected = %.3f pJ\n', ...
             V_gap, P_peak_mW, E_coll_pJ);
-        fprintf('    Collection Efficiency      : %.2f%% to (+) | %.2f%% Wall Loss | %.2f%% In-Flight\n', ...
+        fprintf('    e- Collection Efficiency   : %.2f%% to (+) | %.2f%% Wall Loss | %.2f%% In-Flight\n', ...
             eta_coll_pct, eta_wall_pct, 100 - eta_coll_pct - eta_wall_pct);
+        fprintf('    Ion Neutralization Eff.    : %.2f%% at (-) | %.2f%% In-Flight\n', ...
+            eta_ion_pct, 100 - eta_ion_pct);
     end
 
     fprintf('---------------------------------------------------------------------------\n');
@@ -107,29 +120,54 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_gri
         tiledlayout(1, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
     end
 
-    % --- Panel 1 (Top Left): 2D Electrostatic Potential + B-Field + Active Electrons ---
+
+    % --- Panel 1 (Top Left): 2D Potential + B-Field + Active Electrons & Ions ---
     nexttile(1);
-    contourf(sim_grid.X * 1000, sim_grid.Y * 1000, sim_grid.phi, 35, 'LineColor', 'none');
+    [~, hc] = contourf(sim_grid.X * 1000, sim_grid.Y * 1000, sim_grid.phi, 35, 'LineColor', 'none');
+    set(hc, 'HandleVisibility', 'off'); % <--- KILLS THE UGLY "data1" LEGEND ENTRY
     colormap(gca, 'turbo');
     cb = colorbar;
     cb.Color = 'k';
     hold on;
 
     h_stream = streamslice(sim_grid.X * 1000, sim_grid.Y * 1000, sim_grid.Bx, sim_grid.By, 1.5);
-    set(h_stream, 'Color', [0.15 0.15 0.15], 'LineWidth', 0.9);
+    set(h_stream, 'Color', [0.15 0.15 0.15], 'LineWidth', 0.8, 'HandleVisibility', 'off');
 
     plot([cfg.x(sim_grid.i_start), cfg.x(sim_grid.i_end)] * 1000, ...
-         [cfg.y(sim_grid.j_neg),   cfg.y(sim_grid.j_neg)] * 1000, 'r-', 'LineWidth', 3.5);
+        [cfg.y(sim_grid.j_neg),   cfg.y(sim_grid.j_neg)] * 1000, 'r-', 'LineWidth', 3.5, 'HandleVisibility', 'off');
     plot([cfg.x(sim_grid.i_start), cfg.x(sim_grid.i_end)] * 1000, ...
-         [cfg.y(sim_grid.j_pos),   cfg.y(sim_grid.j_pos)] * 1000, 'b-', 'LineWidth', 3.5);
+        [cfg.y(sim_grid.j_pos),   cfg.y(sim_grid.j_pos)] * 1000, 'b-', 'LineWidth', 3.5, 'HandleVisibility', 'off');
 
-    if ~isempty(state.e_pos)
-        plot(state.e_pos(:,1) * 1000, state.e_pos(:,2) * 1000, 'wo', ...
-            'MarkerSize', 3.5, 'MarkerFaceColor', 'w', 'MarkerEdgeColor', 'k', 'LineWidth', 0.4);
+    % Plot Potassium Ions (Subtle cyan dots underneath)
+    k_ion_idx = find(state.K_charge > 0);
+    if ~isempty(k_ion_idx)
+        scatter(state.K_pos(k_ion_idx,1) * 1000, state.K_pos(k_ion_idx,2) * 1000, 3, ...
+            [0.0 0.85 0.95], 'filled', 'MarkerFaceAlpha', 0.15, ...
+            'MarkerEdgeColor', 'none', 'DisplayName', 'K ions');
     end
+
+    % Plot Argon Ions (Bright magenta dots, if any exist)
+    ar_ion_idx = find(state.Ar_charge > 0);
+    if ~isempty(ar_ion_idx)
+        scatter(state.Ar_pos(ar_ion_idx,1) * 1000, state.Ar_pos(ar_ion_idx,2) * 1000, 14, ...
+            [1.0 0.2 0.9], 'filled', 'MarkerFaceAlpha', 0.85, ...
+            'MarkerEdgeColor', 'k', 'LineWidth', 0.4, 'DisplayName', 'Ar ions');
+    end
+
+    % Plot Active Electrons (Tiny crisp white dots, no thick black outline mush)
+    if ~isempty(state.e_pos)
+        scatter(state.e_pos(:,1) * 1000, state.e_pos(:,2) * 1000, 3, 'w', ...
+            'filled', 'MarkerFaceAlpha', 0.45, 'MarkerEdgeColor', 'none', ...
+            'DisplayName', 'e^-');
+    end
+
     hold off;
+    xlim([0, cfg.Lx * 1000]);
+    ylim([0, cfg.Ly * 1000]);
     xlabel('x (mm)'); ylabel('y (mm)');
-    title('2D Potential \phi(x,y), B-Field & Active e^-');
+    title('2D Potential \phi(x,y), B-Field, e^- & Ions');
+    legend('Location', 'northoutside', 'Orientation', 'horizontal', 'FontSize', 8);
+
 
     % --- Panel 2 (Top Middle): All Collision Channels ---
     nexttile(2);
@@ -159,7 +197,7 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_gri
     title(sprintf('Species Evolution (x_K = %.0f%%, Ar = %.0f%%)', 100*cfg.x_K, 100*cfg.x_Ar));
     legend('Location', 'eastoutside');
 
-    % --- Panel 4 (Bottom Full-Width): Smoothed Current + Cumulative Charge ---
+    % --- Panel 4 (Bottom Full-Width): Smoothed Electron & Ion Current + Cumulative Charge ---
     if has_current
         ax4 = nexttile(4, [1, 3]); % Span all 3 columns underneath the top row
 
@@ -187,7 +225,6 @@ function plot_sim_results(conc_K_hist, conc_Ar_hist, stats, I_hist, cfg, sim_gri
         hold off;
         ylabel('Cumulative Collected Charge (pC)');
 
-        % Ensure consistent axis colors on both left and right sides
         ax4.YAxis(1).Color = 'k';
         ax4.YAxis(2).Color = 'k';
 

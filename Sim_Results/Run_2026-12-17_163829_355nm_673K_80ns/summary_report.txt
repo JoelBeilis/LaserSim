@@ -1,0 +1,41 @@
+  Active Ions In-Flight     : 5130 ions (5130 K-ions, 0 Ar-ions)
+===========================================================================
+  SIMULATION CONFIGURATION & SUMMARY
+===========================================================================
+  Laser: 355 nm | 0.75 J/pulse | 2-photon MPI | E_e0 = 2.64 eV | n_plasma = 1.09e+15 m^-3
+  Gas Temp: 673.15 K (400.0 C) | x_K: 0.50 | dt: 2.0e-12 s | t_total: 80.0 ns | Elapsed: 535.02 s
+  Bias & Magnet: V_neg = -30.0 V | V_pos = 100.0 V | M_dipole = 0.0080 A*m^2 | n_passes = 5
+---------------------------------------------------------------------------
+  2.5D PIC-MCC CHAMBER COLLECTION & COLLISION SUMMARY
+---------------------------------------------------------------------------
+  Electrode (+) Collection  : 445 electrons
+  Electrode (-) Loss        : 0 electrons
+  Chamber Wall Loss         : 34 electrons
+  Active Electrons In-Flight: 4671 electrons
+  Ions Neutralized at (-)   : 20 ions
+---------------------------------------------------------------------------
+  [Electrical Performance & Extraction Efficiency | 4.0 ns Avg]
+    e- Current at Anode (+)    : Peak = 26.3158 mA | Avg = 3.1145 mA | Final = 0.0000 mA
+    Total Charge Collected     : e- (+) = 249.160 pC | Ion (-) = 5.039 pC
+    Power & Energy (dV = 130.0 V): Peak = 3421.054 mW | Collected = 32390.830 pJ
+    Collection Efficiency      : 8.64% to (+) | 0.66% Wall Loss | 90.70% In-Flight
+    Ion Current at Cathode (-) : Peak = 0.2800 mA | Avg = 0.0630 mA | Final = 0.0000 mA
+    Ion Neutralization Eff.    : 0.39% at (-) | 99.61% In-Flight
+---------------------------------------------------------------------------
+  [Electron - K / Ar Collisions]
+    e- + K  (El / 4p / High / Ion) : 4550 / 830 / 156 / 150
+    e- + Ar (El / Exc / Ion)       : 207 / 0 / 0
+  [Heavy-Particle & Coulomb Collisions]
+    Elastic (K-K / Ar-Ar / K-Ar)   : 3 / 1 / 9
+    Charge Exch (K+K / Ar+Ar / Ar+K): 5 / 0 / 0
+    e- + e- Coulomb Scattering     : 18088
+===========================================================================
+  FINAL SPECIES POPULATION BREAKDOWN (t = 80.00 ns)
+===========================================================================
+  Species         | Density (m^-3) | % of Element |   % of Total
+---------------------------------------------------------------------------
+  K (Neutral)     |     8.2250e+18 |     99.9983% |     39.6861%
+  K+              |     1.4006e+14 |      0.0017% |      0.0007%
+---------------------------------------------------------------------------
+  Ar (Neutral)    |     1.2500e+19 |    100.0000% |     60.3132%
+===========================================================================

@@ -14,19 +14,19 @@ function [phys, cfg, grid] = sim_config()
 
     %% 2. User-Tunable Run Settings (EDIT THESE BETWEEN RUNS)
     cfg.laser_lambda_nm = 355;      % Laser wavelength [nm]: Allowed = 1064, 532, 355
-    cfg.n_passes        = 5;        % Number of multi-pass cavity reflections
-    cfg.x_K             = 0.50;     % Potassium mole fraction (0 <= x_K <= 1)
+    cfg.n_passes        = 500;      % Number of multi-pass cavity reflections
+    cfg.x_K             = 0.80;     % Potassium mole fraction (0 <= x_K <= 1)
     cfg.T_gas           = 673.15;   % Neutral gas temperature [K] (673.15 K = 400 C)
     cfg.V_neg           = -30.0;    % Cathode (-) electrode bias [V]
-    cfg.V_pos           = 100.0;      % Collector (+) electrode bias [V]
+    cfg.V_pos           = 100.0;    % Collector (+) electrode bias [V]
     cfg.M_dipole        = 0.008;    % External magnet dipole moment [A*m^2]
-    cfg.t_total         = 80.0e-9;  % Total simulation duration [s] (80 ns)
+    cfg.t_total         = 100.0e-9; % Total simulation duration [s] (80 ns)
 
     %% 3. Fixed Gas, Laser Geometry & Chamber Dimensions
-    cfg.x_Ar         = 1.0 - cfg.x_K;            % Argon mole fraction 
-    cfg.n_total_init = 2.5e19;                   % Total initial neutral gas density [m^-3]
-    cfg.n_K_init     = cfg.x_K  * cfg.n_total_init; % Initial neutral K density [m^-3]
-    cfg.n_Ar_init    = cfg.x_Ar * cfg.n_total_init; % Initial neutral Ar density [m^-3]
+    cfg.x_Ar          = 1.0 - cfg.x_K;            % Argon mole fraction 
+    cfg.n_total_init  = 2.5e19;                   % Total initial neutral gas density [m^-3]
+    cfg.n_K_init      = cfg.x_K  * cfg.n_total_init; % Initial neutral K density [m^-3]
+    cfg.n_Ar_init     = cfg.x_Ar * cfg.n_total_init; % Initial neutral Ar density [m^-3]
 
     cfg.tau_laser     = 10.0e-9;    % Laser pulse duration [s] (10 ns)
     cfg.d_beam        = 0.010;      % Laser beam diameter [m] (10 mm)
